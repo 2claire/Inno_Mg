@@ -7,6 +7,9 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
   <style>
+
+    /* ── NAV HEIGHT VARIABLE (set by JS below) ── */
+    :root { --nav-h: 72px; }
     :root {
       --mg-ink:        #0A0A0F;
       --mg-electric:   #00B8CC;
@@ -135,7 +138,7 @@
 
     /* ── PAGE HERO ── */
     .page-hero{ position:relative; min-height:520px; overflow:hidden; display:flex; align-items:flex-end; padding-bottom:5rem; }
-    .hero-bg{ position:absolute; inset:0; background-image:url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1600&q=80'); background-size:cover; background-position:center; filter:brightness(.2); }
+    .hero-bg{ position:absolute; inset:0; background-image:url('/SRC/Summit/Idea11.jpg'); background-size:cover; background-position:center; filter:brightness(.2); }
     .hero-overlay{ position:absolute; inset:0; background:linear-gradient(135deg,rgba(0,10,30,.8) 0%,rgba(0,184,204,.04) 100%); }
     .hero-grid{ position:absolute; inset:0; pointer-events:none; opacity:.05; background-image:linear-gradient(rgba(0,229,255,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.5) 1px,transparent 1px); background-size:60px 60px; }
     .breadcrumb{ font-size:.75rem; color:rgba(255,255,255,.35); letter-spacing:.08em; }
@@ -248,21 +251,321 @@
     ::-webkit-scrollbar{ width:5px; }
     ::-webkit-scrollbar-track{ background:var(--mg-ink); }
     ::-webkit-scrollbar-thumb{ background:var(--mg-electric); border-radius:10px; }
+  
+    /* ════════════════════════════════════════════════════════
+       GLOBAL RESPONSIVE FIXES — all breakpoints
+    ════════════════════════════════════════════════════════ */
+
+    /* Fluid section padding */
+    @media(max-width:768px){
+      section { padding-top: 4rem !important; padding-bottom: 4rem !important; }
+    }
+    @media(max-width:480px){
+      section { padding-top: 3rem !important; padding-bottom: 3rem !important; }
+    }
+
+    /* Fluid horizontal padding on all containers */
+    @media(max-width:640px){
+      .max-w-7xl, .max-w-5xl, .max-w-4xl, .max-w-3xl {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+      }
+    }
+
+    /* Nav — tighten on small screens */
+    @media(max-width:380px){
+      #navbar { padding-left:.75rem; padding-right:.75rem; }
+      .nav-logo img { height:38px !important; }
+    }
+
+    /* Hero title — more aggressive clamp on very small phones */
+    .hero-title { font-size: clamp(2rem, 8vw, 5.5rem) !important; }
+    .page-hero h1 { font-size: clamp(1.8rem, 7vw, 4rem) !important; }
+    .section-title { font-size: clamp(1.6rem, 5vw, 3.2rem) !important; }
+
+    /* Hero CTA buttons — stack on very small screens */
+    @media(max-width:400px){
+      .hero-slide .flex.gap-4, .page-hero .flex.gap-4 {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+      }
+      .btn-primary, .btn-outline {
+        width:100%; text-align:center; justify-content:center;
+      }
+    }
+
+    /* Stats strip — 2-col on mobile, already md:4 */
+    @media(max-width:479px){
+      .grid.grid-cols-2.md\:grid-cols-4 {
+        grid-template-columns: 1fr 1fr !important;
+      }
+    }
+
+    /* About photo grid — single col on mobile */
+    @media(max-width:639px){
+      .grid.grid-cols-2.gap-4:not(.social-grid) {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    /* Footer — stack columns on mobile */
+    @media(max-width:639px){
+      footer .grid {
+        grid-template-columns: 1fr !important;
+        gap: 2rem !important;
+      }
+    }
+
+    /* Ticker — always visible, no overflow */
+    .ticker-wrap { overflow: hidden !important; }
+
+    /* Filter pills — wrap nicely */
+    .flex.gap-2.flex-wrap { gap:.5rem !important; }
+    @media(max-width:480px){
+      .filter-btn { font-size:.72rem !important; padding:.3rem .7rem !important; }
+    }
+
+    /* Horizontal event cards — stack on mobile */
+    @media(max-width:640px){
+      .event-card-h {
+        flex-direction: column !important;
+        min-height: unset !important;
+      }
+      .event-card-h .ec-img {
+        width: 100% !important;
+        min-width: unset !important;
+        min-height: 200px !important;
+      }
+      .event-card-h .ec-body {
+        padding: 1.1rem !important;
+      }
+    }
+
+    /* Contact form — lg:grid-cols-5 becomes 1-col on tablet */
+    @media(max-width:1023px){
+      .grid.lg\:grid-cols-5 {
+        grid-template-columns: 1fr !important;
+      }
+    }
+    @media(max-width:639px){
+      .grid.sm\:grid-cols-2 {
+        grid-template-columns: 1fr !important;
+      }
+      .grid.lg\:grid-cols-4 {
+        grid-template-columns: 1fr 1fr !important;
+      }
+    }
+
+    /* Services tabs — scroll horizontally on mobile */
+    @media(max-width:640px){
+      .tabs-wrap, [class*="tabs"], .flex.gap-1.overflow-x-auto,
+      .flex.border-b {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none !important;
+        flex-wrap: nowrap !important;
+        padding-bottom: 1px;
+      }
+      .tab-btn {
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+        font-size: .8rem !important;
+      }
+    }
+
+    /* Services tab content — stack image+text on mobile */
+    @media(max-width:767px){
+      .grid.lg\:grid-cols-2 {
+        grid-template-columns: 1fr !important;
+      }
+      .gap-16 { gap: 2.5rem !important; }
+      .gap-12 { gap: 2rem !important; }
+    }
+
+    /* Pricing cards — single col on mobile */
+    @media(max-width:767px){
+      .grid.md\:grid-cols-3 {
+        grid-template-columns: 1fr !important;
+      }
+      .pricing-card.featured { transform: none !important; }
+    }
+
+    /* Calendar — shrink cells on mobile */
+    @media(max-width:600px){
+      .calendar-day {
+        min-height: 44px !important;
+        padding: .25rem !important;
+      }
+      .calendar-day .text-sm { font-size: .65rem !important; }
+      .day-event-dot { display: none !important; }
+      .calendar-grid { gap: 2px !important; }
+    }
+
+    /* Gallery masonry — 2 col → 1 col on small mobile */
+    @media(max-width:400px){
+      #masonry-grid { column-count: 1 !important; }
+    }
+
+    /* Featured gallery strip — already has media query, ensure side-stack */
+    @media(max-width:768px){
+      .featured-strip { grid-template-columns: 1fr !important; }
+      .side-stack { flex-direction: row !important; gap: 8px !important; }
+      .featured-strip .side-img img { min-height: 130px !important; }
+    }
+    @media(max-width:480px){
+      .side-stack { flex-direction: column !important; }
+    }
+
+    /* Supplier circle cards — 2 col on mobile */
+    @media(max-width:640px){
+      .doc-circles-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 1.25rem !important;
+      }
+      .doc-circle { width: 130px !important; height: 130px !important; }
+      .doc-circle .text-5xl { font-size: 2rem !important; }
+    }
+    @media(max-width:350px){
+      .doc-circles-grid { grid-template-columns: 1fr !important; }
+    }
+
+    /* Timeline — already alternating; force left-aligned on mobile */
+    @media(max-width:767px){
+      .tl-item { flex-direction: column !important; text-align: left !important; }
+      .tl-item:nth-child(even) { flex-direction: column !important; }
+      .tl-item:nth-child(even) .tl-content { text-align: left !important; }
+      .tl-line { left: 1.5rem !important; }
+    }
+
+    /* Team cards grid */
+    @media(max-width:639px){
+      .grid.sm\:grid-cols-2.lg\:grid-cols-4 {
+        grid-template-columns: 1fr 1fr !important;
+      }
+    }
+    @media(max-width:380px){
+      .grid.sm\:grid-cols-2.lg\:grid-cols-4 {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    /* Partners logo grid */
+    @media(max-width:480px){
+      .grid.grid-cols-3.md\:grid-cols-5,
+      .grid.grid-cols-3.md\:grid-cols-6 {
+        grid-template-columns: 1fr 1fr !important;
+      }
+    }
+
+    /* Map section — stack on mobile */
+    @media(max-width:767px){
+      .grid.lg\:grid-cols-3 {
+        grid-template-columns: 1fr !important;
+      }
+      .map-embed iframe { height: 260px !important; }
+    }
+
+    /* Form — full width inputs always */
+    .form-input, .form-select, .form-textarea { width: 100% !important; box-sizing: border-box; }
+
+    /* Countdown timer — wrap on very small */
+    @media(max-width:400px){
+      .countdown-grid, .flex.gap-4.justify-center {
+        gap: .5rem !important;
+      }
+      .countdown-block, [class*="countdown"] div {
+        min-width: 52px !important;
+        padding: .5rem !important;
+      }
+    }
+
+    /* Lightbox — full screen on all mobile */
+    @media(max-width:640px){
+      #lightbox-content img { max-height: 65vw !important; }
+    }
+
+    /* Glow blobs — hide on mobile to prevent overflow */
+    @media(max-width:640px){
+      .glow-blob { display: none !important; }
+    }
+
+    /* Page section vertical padding clamp */
+    .py-28 { padding-top: clamp(3rem, 7vw, 7rem); padding-bottom: clamp(3rem, 7vw, 7rem); }
+    .py-20 { padding-top: clamp(2.5rem, 5vw, 5rem); padding-bottom: clamp(2.5rem, 5vw, 5rem); }
+
+    /* Prevent any horizontal scroll bleed */
+    body { overflow-x: hidden !important; }
+    img, video, iframe { max-width: 100%; }
+
+
+    /* Nav container fluid padding */
+    @media(max-width:640px){
+      #navbar > div { padding-left:1rem !important; padding-right:1rem !important; }
+    }
+    /* Images never overflow */
+    img { max-width:100%; height:auto; }
+    /* Buttons on small screens */
+    @media(max-width:360px){
+      .btn-primary, .btn-outline { font-size:.8rem !important; padding:.5rem .9rem !important; }
+    }
+    /* Section label — wrap on tiny screens */
+    .section-label { flex-wrap:wrap; }
+
+    /* ── END RESPONSIVE ── */
+
+  
+    /* ── NAV & TOGGLE VISIBILITY FIXES ─────────────────────────── */
+    /* Navbar always on top of everything */
+    #navbar { z-index: 200 !important; }
+
+    /* Mobile menu below nav, full width, above content */
+    #mobile-menu { z-index: 199 !important; width: 100%; }
+
+    /* Theme toggle and hamburger: never shrink, never clip, always tapable */
+    .theme-toggle-wrap {
+      flex-shrink: 0 !important;
+      position: relative !important;
+      z-index: 201 !important;
+    }
+    #hamburger {
+      flex-shrink: 0 !important;
+      position: relative !important;
+      z-index: 201 !important;
+    }
+
+    /* Nav right cluster (toggle + CTA + hamburger): never shrink */
+    #navbar > div > div:last-child {
+      flex-shrink: 0 !important;
+      display: flex !important;
+      align-items: center !important;
+    }
+
+    /* On very small screens: reduce gap so toggle doesn't get pushed off */
+    @media (max-width: 360px) {
+      #navbar > div { gap: 0.5rem !important; }
+      #navbar > div > div:last-child { gap: 0.4rem !important; }
+      .theme-toggle { width: 36px !important; height: 20px !important; }
+      .theme-toggle::before { width: 14px !important; height: 14px !important; }
+      html.light .theme-toggle::before { transform: translateX(16px) !important; }
+      .theme-icon { font-size: .7rem !important; }
+    }
+
+    /* Prevent any page content from covering the fixed nav */
+    body > *:not(#navbar):not(script) { position: relative; }
+
   </style>
 </head>
 <body>
 
 <!-- ══════════════════════════════════════
-     NAVIGATION
+     NAV
 ════════════════════════════════════════ -->
 <nav id="navbar" class="py-4">
   <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
-    <!-- Logo -->
-    <a href="/" class="nav-logo flex items-center gap-2">
+    <a href="index.html" class="flex items-center gap-2">
       <img src="/SRC/mgihub.jpeg" alt="MG Innovation Hub" style="height:48px;width:auto;object-fit:contain;display:block;"/>
     </a>
 
-    <!-- Desktop Links -->
     <div class="hidden md:flex items-center gap-8">
       <a href="/" class="nav-link">Home</a>
       <a href="/Pages/About.html" class="nav-link">About</a>
@@ -273,9 +576,7 @@
       <a href="/Pages/Contact.html" class="nav-link">Contact</a>
     </div>
 
-    <!-- CTA + Toggle + Hamburger -->
     <div class="flex items-center gap-3">
-      <!-- Theme Toggle -->
       <div class="theme-toggle-wrap">
         <span class="theme-icon" id="icon-moon">🌙</span>
         <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark mode"></button>
@@ -283,14 +584,13 @@
       </div>
       <a href="/Pages/Contact.html" class="btn-primary hidden md:inline-block">Get Started</a>
       <button id="hamburger" class="md:hidden flex flex-col gap-1.5 p-1" aria-label="Menu">
-        <span class="w-6 h-0.5 bg-white transition-all" id="h1"></span>
-        <span class="w-6 h-0.5 bg-white transition-all" id="h2"></span>
-        <span class="w-4 h-0.5 bg-white transition-all" id="h3"></span>
+        <span class="w-6 h-0.5 bg-white transition-all"></span>
+        <span class="w-6 h-0.5 bg-white transition-all"></span>
+        <span class="w-4 h-0.5 bg-white transition-all"></span>
       </button>
     </div>
   </div>
 
-  <!-- Mobile Menu -->
   <div id="mobile-menu">
     <a href="/" class="nav-link text-lg">Home</a>
     <a href="/Pages/About.html" class="nav-link text-lg">About</a>
@@ -306,36 +606,7 @@
 <!-- ══════════════════════════════════════
      PAGE HERO
 ════════════════════════════════════════ -->
-<!-- <section class="page-hero pt-24">
-  <div class="hero-bg"></div>
-  <div class="hero-overlay"></div>
-  <div class="hero-grid-lines"></div> -->
-
-  <!-- Glow -->
-  <!-- <div class="glow-blob w-[600px] h-[400px] top-0 right-0"
-       style="background:var(--mg-electric)"></div>
-
-  <div class="relative z-10 max-w-7xl mx-auto px-6 w-full">
-    <p class="breadcrumb mb-4">
-      <a href="/" class="hover:text-white transition-colors">Home</a>
-      &nbsp;/&nbsp;<span>About</span>
-    </p>
-    <p class="section-label reveal">Our Story</p>
-    <h1 class="reveal reveal-delay-1 mt-4"
-        style="font-size:clamp(3rem,7vw,6rem);font-weight:800;line-height:1;letter-spacing:-.03em">
-      We Are MG<br>
-      <span style="color:var(--mg-electric)">Innovation</span> Hub.
-    </h1>
-    <p class="reveal reveal-delay-2 mt-6 max-w-xl text-white/55 text-lg leading-relaxed">
-      Born in Nakuru. Built for Africa. Driven by a relentless belief that the continent's greatest innovations are still ahead.
-    </p>
-  </div>
-</section> -->
-
-<!-- ══════════════════════════════════════
-     PAGE HERO
-════════════════════════════════════════ -->
-<section class="page-hero pt-24">
+<section class="page-hero" style="padding-top:calc(var(--nav-h) + 3rem);">
   <div class="hero-bg"></div>
   <div class="hero-overlay"></div>
   <div class="hero-grid"></div>
@@ -343,7 +614,7 @@
 
   <div class="relative z-10 max-w-7xl mx-auto px-6 w-full">
     <p class="breadcrumb mb-4">
-      <a href="/Pages/index.html" class="hover:text-white transition-colors">Home</a>
+      <a href="index.html" class="hover:text-white transition-colors">Home</a>
       &nbsp;/&nbsp;<span>Events</span>
     </p>
     <p class="section-label reveal">What's On</p>
@@ -352,7 +623,7 @@
       Where the<br><span style="color:var(--mg-electric)">Community</span> Sparks.
     </h1>
     <p class="reveal reveal-delay-2 mt-5 max-w-xl text-white/55 text-lg leading-relaxed">
-      Pitch nights, bootcamps, summits, demo days and cross-border tours — MG Innovation Hub runs 10+ events a year that keep East Africa's tech ecosystem in motion.
+      Pitch nights, bootcamps, summits, demo days and cross-border tours. MG Innovation Hub runs 5+ events a year that keep East Africa's tech ecosystem in motion.
     </p>
     <div class="reveal reveal-delay-3 mt-8 flex gap-3 flex-wrap">
       <a href="#upcoming" class="btn-primary px-6 py-3">Browse Events</a>
@@ -402,11 +673,11 @@
         <div class="text-[var(--mg-text-muted)] text-sm mt-2">Avg. Attendees / Summit</div>
       </div>
       <div class="stat-card reveal reveal-delay-2 text-center">
-        <div class="stat-value counter" data-target="120" data-suffix="+">0</div>
+        <div class="stat-value counter" data-target="20" data-suffix="+">0</div>
         <div class="text-[var(--mg-text-muted)] text-sm mt-2">Investors in Network</div>
       </div>
       <div class="stat-card reveal reveal-delay-3 text-center">
-        <div class="stat-value counter" data-target="5" data-suffix="">0</div>
+        <div class="stat-value counter" data-target="7" data-suffix="">0</div>
         <div class="text-[var(--mg-text-muted)] text-sm mt-2">Counties Covered</div>
       </div>
     </div>
@@ -425,62 +696,62 @@
       <div class="grid lg:grid-cols-2">
         <!-- Image -->
         <div class="relative h-72 lg:h-auto overflow-hidden">
-          <img src="/SRC/November.png"
-               alt="Coding Bootcamp2026" class="featured-thumb w-full h-full object-cover"/>
+          <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=900&q=80"
+               alt="MG Summit 2027" class="featured-thumb w-full h-full object-cover"/>
           <div class="absolute inset-0 bg-gradient-to-r from-transparent to-[var(--mg-surface)] hidden lg:block"></div>
           <div class="absolute top-4 left-4">
             <div class="event-date-badge">
-              <span class="day">9</span>
-              <span class="mon">Nov</span>
+              <span class="day">14</span>
+              <span class="mon">Jun</span>
             </div>
           </div>
         </div>
         <!-- Content -->
         <div class="p-8 lg:p-10 flex flex-col justify-center">
           <span class="featured-tag">🔥 Flagship Event</span>
-          <h2 class="syne font-black text-3xl lg:text-4xl mb-3 leading-tight">Coding Bootcamp<br>2026</h2>
+          <h2 class="syne font-black text-3xl lg:text-4xl mb-3 leading-tight">MG Innovation<br>Summit 2027</h2>
           <p class="text-[var(--mg-text-muted)] leading-relaxed mb-6">
-            Unleash your child’s inner innovator! Join our fun 4-week hands-on bootcamp where kids ages 6–14 explore coding, build smart robots, and master problem-solving skills through exciting interactive projects. No prior experience needed—just curiosity!
+            East Africa's largest gathering of founders, investors, and innovators. Two days, five stages, 10+ speakers, 1,500+ attendees. If you only attend one event this year — make it this one.
           </p>
           <div class="grid grid-cols-2 gap-3 mb-6 text-sm">
             <div class="event-meta-item">
               <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-              9 November–4 December 2026
+              Yet to be annouced
             </div>
             <div class="event-meta-item">
               <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
-              MGIHUB Riva Plaza, 5th floor, Nakuru
+              Nakuru, Yet to be annouced
             </div>
             <div class="event-meta-item">
               <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-              9:00 AM – 12:00 PM
+              <!-- 8:00 AM – 8:00 PM --> Yet to be annouced
             </div>
             <div class="event-meta-item">
               <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              Ksh 6000/= per kid (includes materials)
+              1,500 Attendees to be expected
             </div>
           </div>
           <!-- Countdown -->
-          <div class="flex gap-3 mb-6" id="countdown-wrap">
-            <div class="border border-[var(--mg-border)] px-3 py-2 text-center rounded-sm min-w-[56px]">
+          <div class="flex flex-wrap gap-2 mb-6" id="countdown-wrap">
+            <div class="border border-[var(--mg-border)] px-3 py-2 text-center rounded-sm" style="min-width:60px;flex:1 1 60px;">
               <div class="syne font-black text-2xl" style="color:var(--mg-electric)" id="cd-days">--</div>
               <div class="text-xs text-[var(--mg-text-muted)]">Days</div>
             </div>
-            <div class="border border-[var(--mg-border)] px-3 py-2 text-center rounded-sm min-w-[56px]">
+            <div class="border border-[var(--mg-border)] px-3 py-2 text-center rounded-sm" style="min-width:60px;flex:1 1 60px;">
               <div class="syne font-black text-2xl" style="color:var(--mg-electric)" id="cd-hours">--</div>
               <div class="text-xs text-[var(--mg-text-muted)]">Hours</div>
             </div>
-            <div class="border border-[var(--mg-border)] px-3 py-2 text-center rounded-sm min-w-[56px]">
+            <div class="border border-[var(--mg-border)] px-3 py-2 text-center rounded-sm" style="min-width:60px;flex:1 1 60px;">
               <div class="syne font-black text-2xl" style="color:var(--mg-electric)" id="cd-mins">--</div>
               <div class="text-xs text-[var(--mg-text-muted)]">Mins</div>
             </div>
-            <div class="border border-[var(--mg-border)] px-3 py-2 text-center rounded-sm min-w-[56px]">
+            <div class="border border-[var(--mg-border)] px-3 py-2 text-center rounded-sm" style="min-width:60px;flex:1 1 60px;">
               <div class="syne font-black text-2xl" style="color:var(--mg-electric)" id="cd-secs">--</div>
               <div class="text-xs text-[var(--mg-text-muted)]">Secs</div>
             </div>
           </div>
           <div class="flex gap-3 flex-wrap">
-            <a href="#" class="btn-primary px-6 py-3" onclick="openModal('bootcamp')">Register Now</a>
+            <a href="#" class="btn-primary px-6 py-3" onclick="openModal('summit')">Register Now</a>
             <a href="#" class="btn-outline px-6 py-3">Learn More</a>
           </div>
         </div>
@@ -600,7 +871,7 @@
       <button class="filter-btn active" data-filter="all">All Types</button>
       <button class="filter-btn" data-filter="summit">Summit</button>
       <button class="filter-btn" data-filter="pitch">Pitch Night</button>
-      <button class="filter-btn" data-filter="hackathon">Hackathon</button>
+      <button class="filter-btn" data-filter="bootcamp">Bootcamp</button>
       <button class="filter-btn" data-filter="workshop">Workshop</button>
       <button class="filter-btn" data-filter="fireside">Fireside</button>
       <button class="filter-btn" data-filter="tour">Tech Tour</button>
@@ -629,46 +900,84 @@
                 <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
                 Dundori Kio TVET, Nakuru County
               </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ── EVENT 2 — Pitch Night ── -->
-      <!-- <div class="event-card-h reveal" data-type="pitch" onclick="openModal('pitch1')">
-        <div class="ec-img">
-          <img src="https://images.unsplash.com/photo-1558403194-611308249627?w=600&q=80" alt="Pitch Night"/>
-          <div class="event-date-badge"><span class="day">03</span><span class="mon">Jun</span></div>
-          <span class="event-type-badge" style="background:rgba(0,184,204,.85);color:#000">Pitch Night</span>
-        </div>
-        <div class="ec-body">
-          <div>
-            <h3 class="ec-title">MG Pitch Night #32</h3>
-            <p class="ec-desc">Ten startups. Eighty investors. One unforgettable evening of bold ideas and live funding decisions on the MG Hub stage, Nakuru.</p>
-            <div class="ec-meta">
-              <div class="ec-meta-row">
-                <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-                3 June 2026 &nbsp;·&nbsp; 5:00 PM – 9:00 PM
-              </div>
-              <div class="ec-meta-row">
-                <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
-                MG Hub Auditorium, Nakuru
-              </div>
               <div class="ec-meta-row">
                 <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                80 Investor Spots
+                Open to All &nbsp;·&nbsp; 80 Spots Available
               </div>
             </div>
           </div>
           <div class="ec-footer">
-            <span class="ec-price" style="color:var(--mg-neon)">FREE · 80 spots left</span>
+            <span class="ec-price" style="color:var(--mg-neon)">FREE ENTRY . Closed</span>
+            <a href="#" onclick="event.stopPropagation()" class="btn-primary" style="font-size:.78rem;padding:.45rem 1.1rem;">Register Now →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── EVENT 4 — Bootcamp ── -->
+      <div class="event-card-h reveal" data-type="bootcamp" onclick="openModal('bootcamp')">
+        <div class="ec-img">
+          <img src="/SRC/November.png" alt="Holiday Bootcamp"/>
+          <div class="event-date-badge" style="background:var(--mg-orange)"><span class="day">14</span><span class="mon">Jun</span></div>
+          <span class="event-type-badge" style="background:rgba(255,107,43,.85);color:#fff">Bootcamp</span>
+        </div>
+        <div class="ec-body">
+          <div>
+            <h3 class="ec-title">Holiday Bootcamp</h3>
+            <p class="ec-desc">East Africa's largest annual tech gathering. 80+ speakers, 5 curated stages, 1,500+ attendees over two full days in Nakuru — the event you cannot miss.</p>
+            <div class="ec-meta">
+              <div class="ec-meta-row">
+                <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                9th November–4th December 2026 &nbsp;·&nbsp; 9:00 AM – 12:00 PM
+              </div>
+              <div class="ec-meta-row">
+                <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                MG Innovation Hub, Nakuru
+              </div>
+              <div class="ec-meta-row">
+                <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                10 Students &nbsp;·&nbsp; Limited Spots Left
+              </div>
+            </div>
+          </div>
+          <div class="ec-footer">
+            <span class="ec-price" style="color:var(--mg-electric)">KES 6000</span>
+            <a href="#" onclick="event.stopPropagation()" class="btn-primary" style="font-size:.78rem;padding:.45rem 1.1rem;">Register Now →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── EVENT 5 — Fireside ── -->
+      <!-- <div class="event-card-h reveal" data-type="fireside" onclick="openModal('fireside1')">
+        <div class="ec-img">
+          <img src="https://images.unsplash.com/photo-1560523159-4a9692d222ef?w=600&q=80" alt="Fireside Chat"/>
+          <div class="event-date-badge"><span class="day">20</span><span class="mon">Jun</span></div>
+          <span class="event-type-badge" style="background:rgba(182,255,78,.85);color:#000">Fireside</span>
+        </div>
+        <div class="ec-body">
+          <div>
+            <h3 class="ec-title">Fireside: Building in Public</h3>
+            <p class="ec-desc">An unfiltered conversation with two founders who documented every step of their zero-to-one journey online — the wins, the pivots, and the near-death moments.</p>
+            <div class="ec-meta">
+              <div class="ec-meta-row">
+                <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                20 June 2026 &nbsp;·&nbsp; 6:30 PM – 8:30 PM
+              </div>
+              <div class="ec-meta-row">
+                <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                MG Hub Lounge + Livestream
+              </div>
+              <div class="ec-meta-row">
+                <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                In-person cap: 60 &nbsp;·&nbsp; Livestreamed globally
+              </div>
+            </div>
+          </div>
+          <div class="ec-footer">
+            <span class="ec-price" style="color:var(--mg-neon)">FREE · RSVP Required</span>
             <a href="#" onclick="event.stopPropagation()" class="btn-primary" style="font-size:.78rem;padding:.45rem 1.1rem;">Register Now →</a>
           </div>
         </div>
       </div> -->
-
-
-
     </div>
 
     <!-- No results message -->
@@ -735,20 +1044,29 @@
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
 
       <div class="past-card reveal">
-        <img src="/SRC/Community/kio2.jpg" alt="Summit 2025" class="past-thumb"/>
+        <img src="/SRC/Summit/Idea11.jpg" alt="Summit 2025" class="past-thumb"/>
         <div class="p-4">
-          <div class="text-xs text-[var(--mg-text-muted)] mb-1">Innovation · Sep 2026</div>
-          <h4 class="syne font-bold text-sm">Innovation Bootcamp</h4>
-          <p class="text-xs text-[var(--mg-text-muted)] mt-1">1 goal · 2 teams · innovation</p>
+          <div class="text-xs text-[var(--mg-text-muted)] mb-1">Summit · 2025</div>
+          <h4 class="syne font-bold text-sm">MG Summit 2025</h4>
+          <p class="text-xs text-[var(--mg-text-muted)] mt-1">1,200 attendees · 5 speakers ·</p>
         </div>
       </div>
 
       <div class="past-card reveal reveal-delay-1">
-        <img src="/SRC/Community/creators7.jpg" alt="Hackathon 2025" class="past-thumb"/>
+        <img src="/SRC/Community/kio10.jpg" alt="Bootcamp 2025" class="past-thumb"/>
         <div class="p-4">
-          <div class="text-xs text-[var(--mg-text-muted)] mb-1">Masterclass · Sep 2026</div>
+          <div class="text-xs text-[var(--mg-text-muted)] mb-1">BootCamp · 2026</div>
+          <h4 class="syne font-bold text-sm">Community Bootcamp</h4>
+          <p class="text-xs text-[var(--mg-text-muted)] mt-1">2 Groups · 2 Solutions · </p>
+        </div>
+      </div>
+
+      <div class="past-card reveal reveal-delay-2">
+        <img src="/SRC/Community/creators4.jpg" alt="Master Class" class="past-thumb"/>
+        <div class="p-4">
+          <div class="text-xs text-[var(--mg-text-muted)] mb-1">Creators Masterclass · Feb 2025</div>
           <h4 class="syne font-bold text-sm">Creators Masterclass</h4>
-          <p class="text-xs text-[var(--mg-text-muted)] mt-1">100 participants · 4 speakers · 1 conversation</p>
+          <p class="text-xs text-[var(--mg-text-muted)] mt-1">120 participants · 5 Speakers</p>
         </div>
       </div>
 
@@ -770,7 +1088,7 @@
       Get Events Straight<br><span style="color:var(--mg-electric)">to Your Inbox.</span>
     </h2>
     <p class="mt-4 reveal reveal-delay-2" style="color:rgba(255,255,255,.55)">
-      Weekly digest every Monday — upcoming events, early-bird spots, speaker announcements, and community highlights. No noise, no spam.
+      Weekly digest every Monday upcoming events, early-bird spots, speaker announcements, and community highlights. No noise, no spam.
     </p>
     <div class="mt-8 max-w-md mx-auto reveal reveal-delay-3">
       <div class="flex flex-col sm:flex-row gap-3">
@@ -790,15 +1108,11 @@
 <footer class="relative z-10">
   <div class="max-w-7xl mx-auto px-6 py-16">
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
-
-      <!-- Brand -->
       <div class="lg:col-span-1">
-        <a href="/Pages/index.html" class="flex items-center gap-2 mb-4">
-          <img src="/SRC/mgihub.jpeg" alt="MG Innovation Hub" style="height:48px;width:48px;object-fit:contain;display:block;"/>
+        <a href="index.html" class="flex items-center gap-2 mb-4">
+          <img src="/SRC/mgihub.jpeg" alt="MG Innovation Hub" style="height:48px;width:auto;object-fit:contain;display:block;"/>
         </a>
-        <p class="text-white/40 text-sm leading-relaxed">
-          Africa's premier innovation ecosystem. Building the future, one breakthrough at a time.
-        </p>
+        <p class="text-white/40 text-sm leading-relaxed">Africa's premier innovation ecosystem. Building the future, one breakthrough at a time.</p>
         <div class="flex gap-2 mt-5">
           <a href="https://x.com/MgIhub" class="social-btn" aria-label="Twitter">𝕏</a>
           <a href="https://www.linkedin.com/company/mg-innovation-hub-kenya/" class="social-btn" aria-label="LinkedIn">in</a>
@@ -808,11 +1122,9 @@
           <a href="https://www.youtube.com/results?search_query=Mgihub" class="social-btn" aria-label="YouTube">▶</a>
         </div>
       </div>
-
-      <!-- Links -->
       <div>
         <h4 class="syne font-bold text-sm mb-4 tracking-wide">Company</h4>
-        <ul class="space-y-2.5">
+         <ul class="space-y-2.5">
           <li><a href="/Pages/About.html" class="footer-link">About Us</a></li>
           <li><a href="/Pages/Services.html" class="footer-link">Services</a></li>
           <li><a href="/Pages/Events.html" class="footer-link">Events</a></li>
@@ -820,7 +1132,6 @@
           <li><a href="/Pages/Gallery.html" class="footer-link">Gallery</a></li>
         </ul>
       </div>
-
       <div>
         <h4 class="syne font-bold text-sm mb-4 tracking-wide">Services</h4>
         <ul class="space-y-2.5">
@@ -831,38 +1142,31 @@
           <li><a href="#services" class="footer-link">Marketing &Access</a></li>
         <li><a href="#services" class="footer-link">Growth & Scaling</a></li>
         </ul>
-      </div>
 
-      <!-- Contact -->
+      </div>
       <div>
         <h4 class="syne font-bold text-sm mb-4 tracking-wide">Contact</h4>
         <ul class="space-y-3">
-          <li class="text-white/40 text-sm flex gap-2 items-start">
-            <span class="text-[var(--mg-electric)] mt-0.5">📍</span>
-            Riva PLaza, Nakuru, Kenya
-          </li>
-          <li><a href="mailto:hello@mginnovationhub.co" class="footer-link text-sm">info@mgihub.com</a></li>
+          <li class="text-white/40 text-sm flex gap-2 items-start"><span style="color:var(--mg-electric)" class="mt-0.5">📍</span>Upperhill, Nairobi, Kenya</li>
+          <li><a href="mailto:info@mgihub.com" class="footer-link text-sm">info@mgihub.com</a></li>
           <li><a href="tel:+254790885761" class="footer-link text-sm">+254 790 885 761</a></li>
         </ul>
         <div class="mt-5">
-          <p class="text-white/25 text-xs mb-2">Newsletter</p>
+          <p class="text-white/25 text-xs mb-2">Events Newsletter</p>
           <div class="flex gap-2">
-            <input type="email" placeholder="your@email.com" id="footer-email"
+            <input type="email" id="footer-email" placeholder="your@email.com"
               class="flex-1 bg-white/5 border border-white/10 px-3 py-2 text-xs text-white placeholder-white/20 focus:outline-none focus:border-[var(--mg-electric)] transition-colors rounded-sm min-w-0"/>
-            <button onclick="handleFooterSub()" class="bg-[var(--mg-electric)] text-[var(--mg-ink)] px-3 py-2 text-xs font-bold syne rounded-sm hover:opacity-90 transition-opacity">→</button>
+            <button onclick="handleFooterSub()" class="px-3 py-2 text-xs font-bold syne rounded-sm"
+                    style="background:var(--mg-electric);color:var(--mg-ink)">→</button>
           </div>
-          <p id="footer-msg" class="text-[var(--mg-neon)] text-xs mt-1 hidden">✓ Subscribed!</p>
+          <p id="footer-msg" class="text-xs mt-1 hidden" style="color:var(--mg-neon)">✓ Subscribed!</p>
         </div>
       </div>
     </div>
   </div>
-
-  <!-- Bottom bar -->
-  <div class="border-t border-white/5">
+  <div class="border-t" style="border-color:rgba(255,255,255,.05)">
     <div class="max-w-7xl mx-auto px-6 py-5 flex flex-col sm:flex-row justify-between items-center gap-3">
-      <p class="text-white/25 text-xs">
-        © 2025 MG Innovation Hub Ltd. All rights reserved.
-      </p>
+      <p class="text-white/25 text-xs">© 2025 MG Innovation Hub Ltd. All rights reserved.</p>
       <div class="flex gap-5">
         <a href="#" class="footer-link text-xs">Privacy Policy</a>
         <a href="#" class="footer-link text-xs">Terms of Use</a>
@@ -976,18 +1280,16 @@ updateCountdown();
 
 // ── CALENDAR ──────────────────────────────
 const events={
-  '2026-06-03':[{label:'Pitch Night #32',dot:''}],
-  '2026-06-07':[{label:'AgriTech Hack',dot:'dot-neon'}],
-  '2026-06-14':[{label:'MG Summit Day 1',dot:''}],
-  '2026-06-15':[{label:'MG Summit Day 2',dot:''}],
+  '2025-06-14':[{label:'MG Summit Day ',dot:''}],
   '2026-06-20':[{label:'Fireside Chat',dot:'dot-orange'}],
   '2026-06-28':[{label:'LLMs Workshop',dot:'dot-neon'}],
   '2026-07-05':[{label:'Tech Safari',dot:'dot-orange'}],
   '2026-07-12':[{label:'Pitch Night #33',dot:''}],
   '2026-07-18':[{label:'FinTech Hackathon',dot:'dot-neon'}],
+
 };
 
-let calYear=2026, calMonth=9; // 0-indexed, 9=October
+let calYear=2026, calMonth=5; // 0-indexed, 11=December
 const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
 
 function renderCalendar(){
@@ -1042,29 +1344,54 @@ renderCalendar();
 // ── MODAL ─────────────────────────────────
 const modalData={
   summit:{
-    title:'MG Innovation Summit 2026',
-    tag:'Summit · 14–15 June 2026',
+    title:'MG Innovation Summit 2025',
+    tag:'Summit · 15 June 2025',
     color:'var(--mg-orange)',
     body:`<p style="color:var(--mg-text-muted);font-size:.9rem;line-height:1.7;margin-bottom:1rem">East Africa's largest annual gathering of founders, investors, and innovators. Two full days across five curated stages — keynotes, panels, workshops, and networking that spans the continent.</p>
     <ul style="font-size:.875rem;color:var(--mg-text-muted);line-height:2;list-style:none;margin-bottom:1.2rem">
-      <li>📍 KICC, Nairobi &nbsp;|&nbsp; ⏰ 8:00 AM – 8:00 PM</li>
-      <li>🎤 80+ speakers &nbsp;|&nbsp; 👥 1,500+ attendees</li>
-      <li>💰 KES 2,500 early bird · KES 3,500 door</li>
+      <li>📍 KICC, Nairobi &nbsp;|&nbsp; ⏰ 8:00 AM – 4:00 PM</li>
+      <li>🎤 80+ speakers &nbsp;|&nbsp; 👥 500+ attendees</li>
+      <li>💰 Free</li>
     </ul>`,
-    btn:'Secure My Ticket'
+    btn:'RSVP Now'
   },
-  pitch1:{
-    title:'MG Pitch Night #32',
-    tag:'Pitch Night · 3 June 2026',
-    color:'var(--mg-electric)',
-    body:`<p style="color:var(--mg-text-muted);font-size:.9rem;line-height:1.7;margin-bottom:1rem">Ten carefully selected startups present their vision to a room of 80+ active investors. Past pitch nights have directly catalysed $18M+ in total funding across our alumni.</p>
+  
+  fireside1:{
+    title:'Fireside: Building in Public',
+    tag:'Fireside Chat · 20 June 2026',
+    color:'var(--mg-neon)',
+    body:`<p style="color:var(--mg-text-muted);font-size:.9rem;line-height:1.7;margin-bottom:1rem">An unfiltered conversation with two founders who documented every step of their zero-to-one journey publicly — the wins, the pivots, and the near-death moments.</p>
     <ul style="font-size:.875rem;color:var(--mg-text-muted);line-height:2;list-style:none;margin-bottom:1.2rem">
-      <li>📍 MG Hub Auditorium &nbsp;|&nbsp; ⏰ 5:00 PM – 9:00 PM</li>
-      <li>👥 80 investor spots &nbsp;|&nbsp; 🎤 10 startups pitching</li>
-      <li>💰 FREE · RSVP required</li>
+      <li>📍 MG Hub Lounge + Livestream &nbsp;|&nbsp; ⏰ 7:30 PM – 8:30 PM</li>
+      <li>👥 In-person cap: 60 &nbsp;|&nbsp; 🎙 Livestreamed globally</li>
+      <li>💰 FREE </li>
     </ul>`,
-    btn:'Reserve My Spot'
+    btn:'RSVP Now'
   },
+  ws1:{
+    title:'Intro to LLMs for Founders',
+    tag:'Workshop · 28 June 2026',
+    color:'var(--mg-electric)',
+    body:`<p style="color:var(--mg-text-muted);font-size:.9rem;line-height:1.7;margin-bottom:1rem">A practical half-day session designed for non-technical founders: understand how large language models work, identify high-value use cases for your product, and leave with a working proof-of-concept.</p>
+    <ul style="font-size:.875rem;color:var(--mg-text-muted);line-height:2;list-style:none;margin-bottom:1.2rem">
+      <li>📍 MG Hub Lab 2 &nbsp;|&nbsp; ⏰ 9:00 AM – 1:00 PM</li>
+      <li>👥 40 seats only &nbsp;|&nbsp; 💻 Bring your laptop</li>
+      <li>💰 KES 1,500 · Members get 20% off</li>
+    </ul>`,
+    btn:'Book My Seat'
+  },
+  tour1:{
+    title:'East Africa Tech Safari — Kigali',
+    tag:'Tech Tour · 5–7 July 2026',
+    color:'var(--mg-neon)',
+    body:`<p style="color:var(--mg-text-muted);font-size:.9rem;line-height:1.7;margin-bottom:1rem">A three-day cross-border immersion into Rwanda's thriving tech ecosystem. Visit 10+ startups, meet VCs, attend curated dinners, and build relationships that transcend borders.</p>
+    <ul style="font-size:.875rem;color:var(--mg-text-muted);line-height:2;list-style:none;margin-bottom:1.2rem">
+      <li>📍 Kigali, Rwanda &nbsp;|&nbsp; ⏰ 3-day programme</li>
+      <li>👥 25 participants max &nbsp;|&nbsp; ✈ Transport + hotel included</li>
+      <li>💰 KES 18,000 all-inclusive</li>
+    </ul>`,
+    btn:'Join the Safari'
+  }
 };
 
 function openModal(key){
@@ -1137,5 +1464,19 @@ function handleFooterSub(){
 }
 document.getElementById('footer-email').addEventListener('keydown',e=>{ if(e.key==='Enter') handleFooterSub(); });
 </script>
+
+  <!-- Nav height → CSS variable (fixes hero offset on all screen sizes) -->
+  <script>
+    (function(){
+      function setNavH(){
+        var h = document.getElementById('navbar');
+        if(h) document.documentElement.style.setProperty('--nav-h', h.offsetHeight+'px');
+      }
+      setNavH();
+      window.addEventListener('resize', setNavH);
+      document.addEventListener('DOMContentLoaded', setNavH);
+      window.addEventListener('load', setNavH);
+    })();
+  </script>
 </body>
 </html>

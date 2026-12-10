@@ -7,6 +7,9 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
   <style>
+
+    /* ── NAV HEIGHT VARIABLE (set by JS below) ── */
+    :root { --nav-h: 72px; }
     :root {
       --mg-ink:        #0A0A0F;
       --mg-electric:   #00B8CC;
@@ -196,7 +199,7 @@
     }
     .hero-bg {
       position: absolute; inset: 0;
-      background-image: url('https://images.unsplash.com/photo-1553484771-371a605b060b?w=1600&q=80');
+      background-image: url('/SRC/mgihub.jpeg');
       background-size: cover; background-position: center top;
       filter: brightness(.2);
     }
@@ -415,23 +418,316 @@
     ::-webkit-scrollbar { width: 5px; }
     ::-webkit-scrollbar-track { background: var(--mg-ink); }
     ::-webkit-scrollbar-thumb { background: var(--mg-electric); border-radius: 10px; }
+  
+    /* ════════════════════════════════════════════════════════
+       GLOBAL RESPONSIVE FIXES — all breakpoints
+    ════════════════════════════════════════════════════════ */
+
+    /* Fluid section padding */
+    @media(max-width:768px){
+      section { padding-top: 4rem !important; padding-bottom: 4rem !important; }
+    }
+    @media(max-width:480px){
+      section { padding-top: 3rem !important; padding-bottom: 3rem !important; }
+    }
+
+    /* Fluid horizontal padding on all containers */
+    @media(max-width:640px){
+      .max-w-7xl, .max-w-5xl, .max-w-4xl, .max-w-3xl {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+      }
+    }
+
+    /* Nav — tighten on small screens */
+    @media(max-width:380px){
+      #navbar { padding-left:.75rem; padding-right:.75rem; }
+      .nav-logo img { height:38px !important; }
+    }
+
+    /* Hero title — more aggressive clamp on very small phones */
+    .hero-title { font-size: clamp(2rem, 8vw, 5.5rem) !important; }
+    .page-hero h1 { font-size: clamp(1.8rem, 7vw, 4rem) !important; }
+    .section-title { font-size: clamp(1.6rem, 5vw, 3.2rem) !important; }
+
+    /* Hero CTA buttons — stack on very small screens */
+    @media(max-width:400px){
+      .hero-slide .flex.gap-4, .page-hero .flex.gap-4 {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+      }
+      .btn-primary, .btn-outline {
+        width:100%; text-align:center; justify-content:center;
+      }
+    }
+
+    /* Stats strip — 2-col on mobile, already md:4 */
+    @media(max-width:479px){
+      .grid.grid-cols-2.md\:grid-cols-4 {
+        grid-template-columns: 1fr 1fr !important;
+      }
+    }
+
+    /* About photo grid — single col on mobile */
+    @media(max-width:639px){
+      .grid.grid-cols-2.gap-4:not(.social-grid) {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    /* Footer — stack columns on mobile */
+    @media(max-width:639px){
+      footer .grid {
+        grid-template-columns: 1fr !important;
+        gap: 2rem !important;
+      }
+    }
+
+    /* Ticker — always visible, no overflow */
+    .ticker-wrap { overflow: hidden !important; }
+
+    /* Filter pills — wrap nicely */
+    .flex.gap-2.flex-wrap { gap:.5rem !important; }
+    @media(max-width:480px){
+      .filter-btn { font-size:.72rem !important; padding:.3rem .7rem !important; }
+    }
+
+    /* Horizontal event cards — stack on mobile */
+    @media(max-width:640px){
+      .event-card-h {
+        flex-direction: column !important;
+        min-height: unset !important;
+      }
+      .event-card-h .ec-img {
+        width: 100% !important;
+        min-width: unset !important;
+        min-height: 200px !important;
+      }
+      .event-card-h .ec-body {
+        padding: 1.1rem !important;
+      }
+    }
+
+    /* Contact form — lg:grid-cols-5 becomes 1-col on tablet */
+    @media(max-width:1023px){
+      .grid.lg\:grid-cols-5 {
+        grid-template-columns: 1fr !important;
+      }
+    }
+    @media(max-width:639px){
+      .grid.sm\:grid-cols-2 {
+        grid-template-columns: 1fr !important;
+      }
+      .grid.lg\:grid-cols-4 {
+        grid-template-columns: 1fr 1fr !important;
+      }
+    }
+
+    /* Services tabs — scroll horizontally on mobile */
+    @media(max-width:640px){
+      .tabs-wrap, [class*="tabs"], .flex.gap-1.overflow-x-auto,
+      .flex.border-b {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none !important;
+        flex-wrap: nowrap !important;
+        padding-bottom: 1px;
+      }
+      .tab-btn {
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+        font-size: .8rem !important;
+      }
+    }
+
+    /* Services tab content — stack image+text on mobile */
+    @media(max-width:767px){
+      .grid.lg\:grid-cols-2 {
+        grid-template-columns: 1fr !important;
+      }
+      .gap-16 { gap: 2.5rem !important; }
+      .gap-12 { gap: 2rem !important; }
+    }
+
+    /* Pricing cards — single col on mobile */
+    @media(max-width:767px){
+      .grid.md\:grid-cols-3 {
+        grid-template-columns: 1fr !important;
+      }
+      .pricing-card.featured { transform: none !important; }
+    }
+
+    /* Calendar — shrink cells on mobile */
+    @media(max-width:600px){
+      .calendar-day {
+        min-height: 44px !important;
+        padding: .25rem !important;
+      }
+      .calendar-day .text-sm { font-size: .65rem !important; }
+      .day-event-dot { display: none !important; }
+      .calendar-grid { gap: 2px !important; }
+    }
+
+    /* Gallery masonry — 2 col → 1 col on small mobile */
+    @media(max-width:400px){
+      #masonry-grid { column-count: 1 !important; }
+    }
+
+    /* Featured gallery strip — already has media query, ensure side-stack */
+    @media(max-width:768px){
+      .featured-strip { grid-template-columns: 1fr !important; }
+      .side-stack { flex-direction: row !important; gap: 8px !important; }
+      .featured-strip .side-img img { min-height: 130px !important; }
+    }
+    @media(max-width:480px){
+      .side-stack { flex-direction: column !important; }
+    }
+
+    /* Supplier circle cards — 2 col on mobile */
+    @media(max-width:640px){
+      .doc-circles-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 1.25rem !important;
+      }
+      .doc-circle { width: 130px !important; height: 130px !important; }
+      .doc-circle .text-5xl { font-size: 2rem !important; }
+    }
+    @media(max-width:350px){
+      .doc-circles-grid { grid-template-columns: 1fr !important; }
+    }
+
+    /* Timeline — already alternating; force left-aligned on mobile */
+    @media(max-width:767px){
+      .tl-item { flex-direction: column !important; text-align: left !important; }
+      .tl-item:nth-child(even) { flex-direction: column !important; }
+      .tl-item:nth-child(even) .tl-content { text-align: left !important; }
+      .tl-line { left: 1.5rem !important; }
+    }
+
+    /* Team cards grid */
+    @media(max-width:639px){
+      .grid.sm\:grid-cols-2.lg\:grid-cols-4 {
+        grid-template-columns: 1fr 1fr !important;
+      }
+    }
+    @media(max-width:380px){
+      .grid.sm\:grid-cols-2.lg\:grid-cols-4 {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    /* Partners logo grid */
+    @media(max-width:480px){
+      .grid.grid-cols-3.md\:grid-cols-5,
+      .grid.grid-cols-3.md\:grid-cols-6 {
+        grid-template-columns: 1fr 1fr !important;
+      }
+    }
+
+    /* Map section — stack on mobile */
+    @media(max-width:767px){
+      .grid.lg\:grid-cols-3 {
+        grid-template-columns: 1fr !important;
+      }
+      .map-embed iframe { height: 260px !important; }
+    }
+
+    /* Form — full width inputs always */
+    .form-input, .form-select, .form-textarea { width: 100% !important; box-sizing: border-box; }
+
+    /* Countdown timer — wrap on very small */
+    @media(max-width:400px){
+      .countdown-grid, .flex.gap-4.justify-center {
+        gap: .5rem !important;
+      }
+      .countdown-block, [class*="countdown"] div {
+        min-width: 52px !important;
+        padding: .5rem !important;
+      }
+    }
+
+    /* Lightbox — full screen on all mobile */
+    @media(max-width:640px){
+      #lightbox-content img { max-height: 65vw !important; }
+    }
+
+    /* Glow blobs — hide on mobile to prevent overflow */
+    @media(max-width:640px){
+      .glow-blob { display: none !important; }
+    }
+
+    /* Page section vertical padding clamp */
+    .py-28 { padding-top: clamp(3rem, 7vw, 7rem); padding-bottom: clamp(3rem, 7vw, 7rem); }
+    .py-20 { padding-top: clamp(2.5rem, 5vw, 5rem); padding-bottom: clamp(2.5rem, 5vw, 5rem); }
+
+    /* Prevent any horizontal scroll bleed */
+    body { overflow-x: hidden !important; }
+    img, video, iframe { max-width: 100%; }
+
+
+    /* Nav container fluid padding */
+    @media(max-width:640px){
+      #navbar > div { padding-left:1rem !important; padding-right:1rem !important; }
+    }
+    /* Images never overflow */
+    img { max-width:100%; height:auto; }
+    /* Buttons on small screens */
+    @media(max-width:360px){
+      .btn-primary, .btn-outline { font-size:.8rem !important; padding:.5rem .9rem !important; }
+    }
+    /* Section label — wrap on tiny screens */
+    .section-label { flex-wrap:wrap; }
+
+    /* ── END RESPONSIVE ── */
+
+  
+    /* ── SERVICES TABS — wrapped grid on phone & tablet (all 6 visible, no sideways scroll) ── */
+    @media (max-width: 1023px) {
+      .tab-bar {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr);
+        gap: .6rem !important;
+        overflow: visible !important;
+        border-bottom: none !important;
+        padding-bottom: 0 !important;
+      }
+      .tab-bar .tab-btn {
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: .2rem; text-align: center;
+        white-space: normal !important; flex-shrink: 1 !important;
+        padding: .85rem .5rem !important;
+        font-size: .82rem !important; line-height: 1.2;
+        border: 1px solid var(--mg-border) !important;
+        border-radius: 6px; background: var(--mg-surface) !important;
+        min-height: 64px;
+      }
+      .tab-bar .tab-btn.active {
+        background: var(--mg-electric) !important;
+        border-color: var(--mg-electric) !important;
+        color: var(--mg-ink) !important;
+      }
+      html.light .tab-bar .tab-btn.active { color: #fff !important; }
+    }
+    @media (max-width: 479px) {
+      .tab-bar { grid-template-columns: repeat(2, 1fr); gap: .5rem !important; }
+      .tab-bar .tab-btn { font-size: .8rem !important; min-height: 56px; }
+    }
   </style>
 </head>
 <body>
 
 <!-- ══════════════════════════════════════
-     NAVIGATION
+     NAV
 ════════════════════════════════════════ -->
 <nav id="navbar" class="py-4">
   <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
-    <!-- Logo -->
-    <a href="/" class="nav-logo flex items-center gap-2">
+
+    <a href="index.html" class="flex items-center gap-2">
       <img src="/SRC/mgihub.jpeg" alt="MG Innovation Hub" style="height:48px;width:auto;object-fit:contain;display:block;"/>
     </a>
 
-    <!-- Desktop Links -->
     <div class="hidden md:flex items-center gap-8">
-      <a href="/" class="nav-link">Home</a>
+       <a href="/" class="nav-link">Home</a>
       <a href="/Pages/About.html" class="nav-link">About</a>
       <a href="/Pages/Services.html" class="nav-link">Services</a>
       <a href="/Pages/Supplier.html" class="nav-link">Suppliers</a>
@@ -440,9 +736,7 @@
       <a href="/Pages/Contact.html" class="nav-link">Contact</a>
     </div>
 
-    <!-- CTA + Toggle + Hamburger -->
     <div class="flex items-center gap-3">
-      <!-- Theme Toggle -->
       <div class="theme-toggle-wrap">
         <span class="theme-icon" id="icon-moon">🌙</span>
         <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark mode"></button>
@@ -450,14 +744,13 @@
       </div>
       <a href="/Pages/Contact.html" class="btn-primary hidden md:inline-block">Get Started</a>
       <button id="hamburger" class="md:hidden flex flex-col gap-1.5 p-1" aria-label="Menu">
-        <span class="w-6 h-0.5 bg-white transition-all" id="h1"></span>
-        <span class="w-6 h-0.5 bg-white transition-all" id="h2"></span>
-        <span class="w-4 h-0.5 bg-white transition-all" id="h3"></span>
+        <span class="w-6 h-0.5 bg-white transition-all"></span>
+        <span class="w-6 h-0.5 bg-white transition-all"></span>
+        <span class="w-4 h-0.5 bg-white transition-all"></span>
       </button>
     </div>
   </div>
 
-  <!-- Mobile Menu -->
   <div id="mobile-menu">
     <a href="/" class="nav-link text-lg">Home</a>
     <a href="/Pages/About.html" class="nav-link text-lg">About</a>
@@ -473,7 +766,7 @@
 <!-- ══════════════════════════════════════
      PAGE HERO
 ════════════════════════════════════════ -->
-<section class="page-hero pt-24">
+<section class="page-hero" style="padding-top:calc(var(--nav-h) + 3rem);">
   <div class="hero-bg"></div>
   <div class="hero-overlay"></div>
   <div class="hero-grid"></div>
@@ -481,7 +774,7 @@
 
   <div class="relative z-10 max-w-7xl mx-auto px-6 w-full">
     <p class="breadcrumb mb-4">
-      <a href="/" class="hover:text-white transition-colors">Home</a>
+      <a href="index.html" class="hover:text-white transition-colors">Home</a>
       &nbsp;/&nbsp;<span>Services</span>
     </p>
     <p class="section-label reveal">What We Offer</p>
@@ -490,7 +783,7 @@
       Services Built<br>to <span style="color:var(--mg-electric)">Propel</span> You.
     </h1>
     <p class="reveal reveal-delay-2 mt-5 max-w-xl text-white/55 text-lg leading-relaxed">
-      From your first idea to your hundredth hire — every program at MG Innovation Hub is designed to meet you exactly where you are and get you to where you need to be.
+      From your first idea to your hundredth hire every program at MG Innovation Hub is designed to meet you exactly where you are and get you to where you need to be.
     </p>
   </div>
 </section>
@@ -501,7 +794,7 @@
 <div class="ticker-wrap relative z-10">
   <div class="ticker-inner">
     <span>Incubation &nbsp;<b>✦</b></span>
-    <span>Bootcamps &nbsp;<b>✦</b></span>
+    <span>AI Bootcamps &nbsp;<b>✦</b></span>
     <span>Co-working &nbsp;<b>✦</b></span>
     <span>Corporate Innovation &nbsp;<b>✦</b></span>
     <span>Investor Matchmaking &nbsp;<b>✦</b></span>
@@ -509,7 +802,7 @@
     <span>MG Labs &nbsp;<b>✦</b></span>
     <span>Mentorship &nbsp;<b>✦</b></span>
     <span>Incubation &nbsp;<b>✦</b></span>
-    <span>Bootcamps &nbsp;<b>✦</b></span>
+    <span>AI Bootcamps &nbsp;<b>✦</b></span>
     <span>Co-working &nbsp;<b>✦</b></span>
     <span>Corporate Innovation &nbsp;<b>✦</b></span>
     <span>Investor Matchmaking &nbsp;<b>✦</b></span>
@@ -576,7 +869,7 @@
           <span class="service-tag" style="background:rgba(0,184,204,.12);color:var(--mg-electric)">Flagship Program</span>
           <h3 class="syne font-bold text-3xl mb-4">Entrepreneurship</h3>
           <p class="text-[var(--mg-text-muted)] leading-relaxed mb-4">
-            Our 6-month incubation program is the most comprehensive startup support offering in East Africa. We take pre-revenue ideas and early-stage companies through a structured journey — from validation all the way to market entry.
+            Our 6-month incubation program is the most comprehensive startup support offering in East Africa. We take pre-revenue ideas and early-stage companies through a structured journey from validation all the way to market entry.
           </p>
           <p class="text-[var(--mg-text-muted)] leading-relaxed mb-6">
             Every cohort is capped at 12 startups to ensure deeply personalised mentorship. You'll work with dedicated program managers, weekly 1:1 sessions with domain experts, and bi-weekly pitch practice with real investors in the room.
@@ -601,14 +894,15 @@
       </div>
     </div>
 
+
     <!-- ── WORKSHOPS ── -->
-    <div class="tab-panel" id="tab-workshops">
+   <div class="tab-panel" id="tab-workshops">
       <div class="grid lg:grid-cols-2 gap-10 items-center">
         <div>
           <span class="service-tag" style="background:rgba(182,255,78,.1);color:var(--mg-neon)">Skills Development</span>
           <h3 class="syne font-bold text-3xl mb-4">Digital Skills &amp; Trainings</h3>
           <p class="text-[var(--mg-text-muted)] leading-relaxed mb-4">
-            Practical, project-based bootcamps led by engineers who build real products. We cover the full modern tech stack — from machine learning pipelines to cloud infrastructure — in formats that fit working professionals.
+            Practical project-based bootcamps led by engineers who build real products. We cover the full modern tech stack from machine learning pipelines to cloud infrastructure in formats that fit working professionals.
           </p>
           <p class="text-[var(--mg-text-muted)] leading-relaxed mb-6">
             Bootcamps run in 4-week and 8-week formats, evenings and weekends. Remote attendance available for 60% of sessions.
@@ -640,6 +934,7 @@
       </div>
     </div>
 
+
     <!-- ── CO-WORKING ── -->
     <div class="tab-panel" id="tab-coworking">
       <div class="grid lg:grid-cols-2 gap-10 items-center">
@@ -647,7 +942,7 @@
           <span class="service-tag" style="background:rgba(255,107,43,.1);color:var(--mg-orange)">Workspace</span>
           <h3 class="syne font-bold text-3xl mb-4">Marketing & Access</h3>
           <p class="text-[var(--mg-text-muted)] leading-relaxed mb-6">
-            A thoughtfully designed workspace in Nakuru Riva Plaza, 5th floor — optimised for deep work, spontaneous collaboration, and the kind of serendipitous meeting that changes a company's trajectory.
+            A thoughtfully designed workspace in Nakuru Riva Plaza 5th floor optimised for deep work, spontaneous collaboration and the kind of serendipitous meeting that changes a company's trajectory.
           </p>
           <div class="grid grid-cols-3 gap-3 mb-8">
             <div class="border border-[var(--mg-border)] p-3 rounded-sm text-center">
@@ -660,7 +955,7 @@
               <div class="text-xs text-[var(--mg-text-muted)] mt-1">Branding</div>
             </div>
           </div>
-          
+         
           <a href="mailto:info@mgihub.com" class="btn-primary px-6 py-3">Talk to Us!</a>
         </div>
         <div>
@@ -671,13 +966,13 @@
     </div>
 
     <!-- ── CORPORATE ── -->
-    <div class="tab-panel" id="tab-corporate">
+  <div class="tab-panel" id="tab-corporate">
       <div class="grid lg:grid-cols-2 gap-10 items-center">
         <div>
           <span class="service-tag" style="background:rgba(0,184,204,.12);color:var(--mg-electric)">Enterprise</span>
           <h3 class="syne font-bold text-3xl mb-4">Innovation Labs</h3>
           <p class="text-[var(--mg-text-muted)] leading-relaxed mb-4">
-            We help enterprises build the innovation muscle they need to compete in a rapidly shifting landscape. Whether you want to run an internal hackathon, build an innovation lab, or identify startups to partner with — we architect the entire experience.
+            We help enterprises build the innovation muscle they need to compete in a rapidly shifting landscape. Whether you want to run an internal hackathon, build an innovation lab, or identify startups to partner with we architect the entire experience.
           </p>
           <ul class="space-y-3 mb-8">
             <li class="flex items-start gap-3 text-sm text-[var(--mg-text-muted)]"><span style="color:var(--mg-neon)" class="mt-0.5">✓</span> Custom hackathon design &amp; facilitation</li>
@@ -699,16 +994,16 @@
     </div>
 
     <!-- ── INVESTORS ── -->
-    <div class="tab-panel" id="tab-investors">
+   <div class="tab-panel" id="tab-investors">
       <div class="grid lg:grid-cols-2 gap-10 items-center">
         <div>
           <span class="service-tag" style="background:rgba(182,255,78,.1);color:var(--mg-neon)">Capital</span>
           <h3 class="syne font-bold text-3xl mb-4">Growth & Scaling</h3>
           <p class="text-[var(--mg-text-muted)] leading-relaxed mb-4">
-            Getting to the right investor at the right time is still one of the hardest challenges for African founders. We've spent 7 years building the relationships that matter — so you don't have to start from zero.
+            Getting to the right investor at the right time is still one of the hardest challenges for African founders. We've spent 4 years building the relationships that matter so you don't have to start from zero.
           </p>
           <p class="text-[var(--mg-text-muted)] leading-relaxed mb-6">
-            Our network includes 20+ angels, 45 institutional VCs, and a growing cohort of strategic corporates actively looking to deploy into East African startups.
+            Our network includes 20+ angels, 45 institutional VCs and a growing cohort of strategic corporates actively looking to deploy into East African startups.
           </p>
           <ul class="space-y-3 mb-8">
             <li class="flex items-start gap-3 text-sm text-[var(--mg-text-muted)]"><span style="color:var(--mg-neon)" class="mt-0.5">✓</span> Monthly pitch nights (80+ investors)</li>
@@ -726,13 +1021,13 @@
     </div>
 
     <!-- ── COMMUNITY ── -->
-    <div class="tab-panel" id="tab-community">
+   <div class="tab-panel" id="tab-community">
       <div class="grid lg:grid-cols-2 gap-10 items-center">
         <div>
           <span class="service-tag" style="background:rgba(255,107,43,.1);color:var(--mg-orange)">Network</span>
           <h3 class="syne font-bold text-3xl mb-4">Community &amp; Events</h3>
           <p class="text-[var(--mg-text-muted)] leading-relaxed mb-4">
-            The MG community is a living network of 1,200+ engineers, founders, investors, and operators who share one goal: building Africa's tech future. Our events calendar keeps the momentum going year-round.
+            The MG community is a living network of 500+ engineers, founders, investors and operators who share one goal: building Africa's tech future. Our events calendar keeps the momentum going year round.
           </p>
           <div class="grid grid-cols-2 gap-3 mb-8">
             <div class="border border-[var(--mg-border)] p-3 rounded-sm">
@@ -757,8 +1052,10 @@
       </div>
     </div>
 
+
   </div>
 </section>
+
 
 <!-- ══════════════════════════════════════
      FAQ
@@ -781,7 +1078,7 @@
           <div class="faq-icon">+</div>
         </div>
         <div class="faq-a">
-          No — MG Innovation Hub does not take any equity from startups in our incubation program. We believe founders should retain full ownership of their companies. Our incubation fees are program-based and clearly outlined during the application process.
+          No, MG Innovation Hub does not take any equity from startups in our incubation program. We believe founders should retain full ownership of their companies. Our incubation fees are program based and clearly outlined during the application process.
         </div>
       </div>
 
@@ -791,7 +1088,7 @@
           <div class="faq-icon">+</div>
         </div>
         <div class="faq-a">
-          We work with founders from idea stage all the way to Series A. Most cohort members are pre-seed or seed stage — they have a clear problem, some early validation, and a team. We also have a "pre-incubation" track for solo founders still forming their team.
+          We work with founders from idea stage all the way to Series A. Most cohort members are pre-seed or seed stage they have a clear problem, some early validation and a team. We also have a "pre-incubation" track for solo founders still forming their team.
         </div>
       </div>
 
@@ -801,7 +1098,7 @@
           <div class="faq-icon">+</div>
         </div>
         <div class="faq-a">
-          Absolutely. Our bootcamps and workshops are open to the public. You don't need a membership to enrol — just register and pay the bootcamp fee. Existing members get a 20% discount on all workshops.
+          Absolutely. Our bootcamps and workshops are open to the public. You don't need a membership to enroll  just register and pay the bootcamp fee. Existing members get a 10% discount on all workshops.
         </div>
       </div>
 
@@ -811,7 +1108,7 @@
           <div class="faq-icon">+</div>
         </div>
         <div class="faq-a">
-          For bootcamps, yes — approximately 60% of sessions are available remotely via our live-stream and recording platform. For the incubation program, we require physical presence for at least 70% of sessions, particularly the milestone reviews and Demo Day.
+          For bootcamps, yes approximately 60% of sessions are available remotely via our live-stream and recording platform. For the incubation program we require physical presence for at least 70% of sessions particularly the milestone reviews and Demo Day.
         </div>
       </div>
 
@@ -821,7 +1118,7 @@
           <div class="faq-icon">+</div>
         </div>
         <div class="faq-a">
-          Investor matchmaking is available to active incubation cohort members and Pro/Scale co-working members. Your account manager will assess your funding readiness and match you to appropriate investors based on your sector, stage, and raise size. We never make cold introductions — every intro is warm and pre-qualified on both sides.
+          Investor matchmaking is available to active incubation cohort members and Pro/Scale. Your account manager will assess your funding readiness and match you to appropriate investors based on your sector, stage and raise size. We never make cold introductions every intro is warm and pre-qualified on both sides.
         </div>
       </div>
 
@@ -844,13 +1141,15 @@
       Let's Find the Right<br><span style="color:var(--mg-electric)">Service for You.</span>
     </h2>
     <p class="mt-5 reveal reveal-delay-2" style="color:rgba(255,255,255,.55);font-size:1.1rem;max-width:36rem;margin-left:auto;margin-right:auto">
-      Not sure where to start? Drop us a message and we'll match you to the right program within 24 hours — no pressure, no sales pitch.
+      Not sure where to start? Drop us a message and we'll match you to the right program within 24 hours no pressure no sales pitch.
     </p>
     <div class="mt-10 max-w-md mx-auto reveal reveal-delay-3">
       <div class="flex flex-col sm:flex-row gap-3">
         <input type="email" id="cta-email" placeholder="Enter your email address"
           class="flex-1 bg-white/5 border border-white/10 px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-[var(--mg-electric)] transition-colors text-sm rounded-sm"/>
-        <a href="mailto:info@mgihub.com"><button onclick="handleCTA()" class="btn-primary px-6 py-3 whitespace-nowrap">  Talk to Us ↗</button></a>
+        <button onclick="handleCTA()" class="btn-primary px-6 py-3 whitespace-nowrap">
+          Talk to Us ↗
+        </button>
       </div>
       <p id="cta-msg" class="mt-3 text-sm hidden" style="color:var(--mg-neon)">✓ Message received! We'll be in touch within 24 hours.</p>
     </div>
@@ -864,14 +1163,11 @@
   <div class="max-w-7xl mx-auto px-6 py-16">
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
 
-      <!-- Brand -->
       <div class="lg:col-span-1">
         <a href="index.html" class="flex items-center gap-2 mb-4">
-          <img src="/SRC/mgihub.jpeg" alt="MG Innovation Hub" style="height:48px;width:48px;object-fit:contain;display:block;"/>
+          <img src="/SRC/mgihub.jpeg" alt="MG Innovation Hub" style="height:48px;width:auto;object-fit:contain;display:block;"/>
         </a>
-        <p class="text-white/40 text-sm leading-relaxed">
-          Africa's premier innovation ecosystem. Building the future, one breakthrough at a time.
-        </p>
+        <p class="text-white/40 text-sm leading-relaxed">Africa's premier innovation ecosystem. Building the future one breakthrough at a time.</p>
         <div class="flex gap-2 mt-5">
           <a href="https://x.com/MgIhub" class="social-btn" aria-label="Twitter">𝕏</a>
           <a href="https://www.linkedin.com/company/mg-innovation-hub-kenya/" class="social-btn" aria-label="LinkedIn">in</a>
@@ -882,11 +1178,10 @@
         </div>
       </div>
 
-      <!-- Links -->
       <div>
         <h4 class="syne font-bold text-sm mb-4 tracking-wide">Company</h4>
         <ul class="space-y-2.5">
-          <li><a href="/Pages/About.html" class="footer-link">About Us</a></li>
+            <li><a href="/Pages/About.html" class="footer-link">About Us</a></li>
           <li><a href="/Pages/Services.html" class="footer-link">Services</a></li>
           <li><a href="/Pages/Events.html" class="footer-link">Events</a></li>
           <li><a href="/Pages/Supplier.html" class="footer-link">Suppliers</a></li>
@@ -906,36 +1201,32 @@
         </ul>
       </div>
 
-      <!-- Contact -->
       <div>
         <h4 class="syne font-bold text-sm mb-4 tracking-wide">Contact</h4>
         <ul class="space-y-3">
           <li class="text-white/40 text-sm flex gap-2 items-start">
-            <span class="text-[var(--mg-electric)] mt-0.5">📍</span>
-            Riva PLaza, Nakuru, Kenya
+            <span style="color:var(--mg-electric)" class="mt-0.5">📍</span> Riva PLaza, Nakuru, Kenya
           </li>
-          <li><a href="mailto:hello@mginnovationhub.co" class="footer-link text-sm">info@mgihub.com</a></li>
+          <li><a href="mailto:info@mgihub.com" class="footer-link text-sm">info@mgihub.com</a></li>
           <li><a href="tel:+254790885761" class="footer-link text-sm">+254 790 885 761</a></li>
         </ul>
         <div class="mt-5">
           <p class="text-white/25 text-xs mb-2">Newsletter</p>
           <div class="flex gap-2">
-            <input type="email" placeholder="your@email.com" id="footer-email"
+            <input type="email" id="footer-email" placeholder="your@email.com"
               class="flex-1 bg-white/5 border border-white/10 px-3 py-2 text-xs text-white placeholder-white/20 focus:outline-none focus:border-[var(--mg-electric)] transition-colors rounded-sm min-w-0"/>
-            <button onclick="handleFooterSub()" class="bg-[var(--mg-electric)] text-[var(--mg-ink)] px-3 py-2 text-xs font-bold syne rounded-sm hover:opacity-90 transition-opacity">→</button>
+            <button onclick="handleFooterSub()" class="px-3 py-2 text-xs font-bold syne rounded-sm"
+                    style="background:var(--mg-electric);color:var(--mg-ink)">→</button>
           </div>
-          <p id="footer-msg" class="text-[var(--mg-neon)] text-xs mt-1 hidden">✓ Subscribed!</p>
+          <p id="footer-msg" class="text-xs mt-1 hidden" style="color:var(--mg-neon)">✓ Subscribed!</p>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Bottom bar -->
-  <div class="border-t border-white/5">
+  <div class="border-t" style="border-color:rgba(255,255,255,.05)">
     <div class="max-w-7xl mx-auto px-6 py-5 flex flex-col sm:flex-row justify-between items-center gap-3">
-      <p class="text-white/25 text-xs">
-        © 2025 MG Innovation Hub Ltd. All rights reserved.
-      </p>
+      <p class="text-white/25 text-xs">© 2025 MG Innovation Hub Ltd. All rights reserved.</p>
       <div class="flex gap-5">
         <a href="#" class="footer-link text-xs">Privacy Policy</a>
         <a href="#" class="footer-link text-xs">Terms of Use</a>
@@ -944,7 +1235,6 @@
     </div>
   </div>
 </footer>
-
 
 <!-- ══════════════════════════════════════
      JAVASCRIPT
@@ -995,6 +1285,13 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.classList.add('active');
     const target = document.getElementById('tab-' + btn.dataset.tab);
     if (target) target.classList.add('active');
+    // On phone/tablet, bring the opened service into view below the fixed nav
+    if (window.innerWidth < 1024 && target) {
+      const nav = document.getElementById('navbar');
+      const bar = document.querySelector('.tab-bar');
+      const y = bar.getBoundingClientRect().bottom + window.scrollY - (nav ? nav.offsetHeight : 72) + 8;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
   });
 });
 
@@ -1069,5 +1366,19 @@ document.getElementById('footer-email').addEventListener('keydown', e => {
   if (e.key === 'Enter') handleFooterSub();
 });
 </script>
+
+  <!-- Nav height → CSS variable (fixes hero offset on all screen sizes) -->
+  <script>
+    (function(){
+      function setNavH(){
+        var h = document.getElementById('navbar');
+        if(h) document.documentElement.style.setProperty('--nav-h', h.offsetHeight+'px');
+      }
+      setNavH();
+      window.addEventListener('resize', setNavH);
+      document.addEventListener('DOMContentLoaded', setNavH);
+      window.addEventListener('load', setNavH);
+    })();
+  </script>
 </body>
 </html>

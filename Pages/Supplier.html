@@ -7,6 +7,9 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
   <style>
+
+    /* ── NAV HEIGHT VARIABLE (set by JS below) ── */
+    :root { --nav-h: 72px; }
     :root {
       --mg-ink:        #0A0A0F;
       --mg-electric:   #00B8CC;
@@ -124,10 +127,10 @@
     /* ── DOCUMENT CIRCLES ── */
     .doc-circle{
       display:flex; flex-direction:column; align-items:center; justify-content:center;
-      width:220px; height:220px; border-radius:50%;
+      width:300px; height:300px; border-radius:50%;
       border:2px solid var(--mg-border);
       background:var(--mg-surface);
-      text-align:center; padding:1.5rem;
+      text-align:center; padding:1.5rem 2.2rem;
       cursor:pointer; text-decoration:none;
       position:relative; overflow:hidden;
       transition:border-color .35s, transform .35s, box-shadow .35s;
@@ -139,16 +142,19 @@
     }
     .doc-circle:hover{ border-color:var(--mg-electric); transform:translateY(-8px) scale(1.03); box-shadow:0 20px 50px rgba(0,184,204,.18); }
     .doc-circle:hover::before{ opacity:1; }
-    .doc-circle .doc-icon{ font-size:2.4rem; margin-bottom:.6rem; display:block; }
-    .doc-circle h3{ font-family:'Syne',sans-serif; font-weight:700; font-size:.85rem; color:var(--mg-text); line-height:1.3; margin-bottom:.3rem; }
-    .doc-circle p{ font-size:.7rem; color:var(--mg-text-muted); line-height:1.4; }
+    .doc-circle .doc-icon{ font-size:2.6rem; margin-bottom:.5rem; display:block; position:relative; }
+    .doc-circle h3{ font-family:'Syne',sans-serif; font-weight:700; font-size:1rem; color:var(--mg-text); line-height:1.3; margin-bottom:.35rem; position:relative; }
+    .doc-circle p{ font-size:.78rem; color:var(--mg-text-muted); line-height:1.45; position:relative; }
     .doc-circle .dl-label{
-      position:absolute; bottom:1.1rem;
-      font-family:'Syne',sans-serif; font-size:.6rem; font-weight:700;
-      letter-spacing:.12em; text-transform:uppercase; color:var(--mg-electric);
-      opacity:0; transition:opacity .3s;
+      position:relative; margin-top:.85rem;
+      display:inline-block; padding:.4rem .95rem;
+      border:1.5px solid currentColor; border-radius:999px;
+      font-family:'Syne',sans-serif; font-size:.65rem; font-weight:700;
+      letter-spacing:.1em; text-transform:uppercase; color:var(--mg-electric);
+      transition:background .3s, color .3s;
     }
-    .doc-circle:hover .dl-label{ opacity:1; }
+    .doc-circle:hover .dl-label{ background:currentColor; }
+    .doc-circle:hover .dl-label span{ color:var(--mg-ink); }
     /* Colour accent ring on hover per card */
     .doc-circle.c1:hover{ border-color:var(--mg-electric); box-shadow:0 20px 50px rgba(0,184,204,.2); }
     .doc-circle.c2:hover{ border-color:var(--mg-neon);     box-shadow:0 20px 50px rgba(182,255,78,.15); }
@@ -163,9 +169,9 @@
 
     /* Responsive circle sizing */
     @media(max-width:640px){
-      .doc-circle{ width:160px; height:160px; padding:1rem; }
-      .doc-circle .doc-icon{ font-size:1.8rem; }
-      .doc-circle h3{ font-size:.75rem; }
+      .doc-circle{ width:280px; height:280px; padding:1.25rem 2rem; }
+      .doc-circle .doc-icon{ font-size:2.2rem; }
+      .doc-circle h3{ font-size:.92rem; }
     }
 
     /* ── STANDARDS ── */
@@ -215,21 +221,277 @@
     ::-webkit-scrollbar{ width:5px; }
     ::-webkit-scrollbar-track{ background:var(--mg-ink); }
     ::-webkit-scrollbar-thumb{ background:var(--mg-electric); border-radius:10px; }
+  
+    /* ════════════════════════════════════════════════════════
+       GLOBAL RESPONSIVE FIXES — all breakpoints
+    ════════════════════════════════════════════════════════ */
+
+    /* Fluid section padding */
+    @media(max-width:768px){
+      section { padding-top: 4rem !important; padding-bottom: 4rem !important; }
+    }
+    @media(max-width:480px){
+      section { padding-top: 3rem !important; padding-bottom: 3rem !important; }
+    }
+
+    /* Fluid horizontal padding on all containers */
+    @media(max-width:640px){
+      .max-w-7xl, .max-w-5xl, .max-w-4xl, .max-w-3xl {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+      }
+    }
+
+    /* Nav — tighten on small screens */
+    @media(max-width:380px){
+      #navbar { padding-left:.75rem; padding-right:.75rem; }
+      .nav-logo img { height:38px !important; }
+    }
+
+    /* Hero title — more aggressive clamp on very small phones */
+    .hero-title { font-size: clamp(2rem, 8vw, 5.5rem) !important; }
+    .page-hero h1 { font-size: clamp(1.8rem, 7vw, 4rem) !important; }
+    .section-title { font-size: clamp(1.6rem, 5vw, 3.2rem) !important; }
+
+    /* Hero CTA buttons — stack on very small screens */
+    @media(max-width:400px){
+      .hero-slide .flex.gap-4, .page-hero .flex.gap-4 {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+      }
+      .btn-primary, .btn-outline {
+        width:100%; text-align:center; justify-content:center;
+      }
+    }
+
+    /* Stats strip — 2-col on mobile, already md:4 */
+    @media(max-width:479px){
+      .grid.grid-cols-2.md\:grid-cols-4 {
+        grid-template-columns: 1fr 1fr !important;
+      }
+    }
+
+    /* About photo grid — single col on mobile */
+    @media(max-width:639px){
+      .grid.grid-cols-2.gap-4:not(.social-grid) {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    /* Footer — stack columns on mobile */
+    @media(max-width:639px){
+      footer .grid {
+        grid-template-columns: 1fr !important;
+        gap: 2rem !important;
+      }
+    }
+
+    /* Ticker — always visible, no overflow */
+    .ticker-wrap { overflow: hidden !important; }
+
+    /* Filter pills — wrap nicely */
+    .flex.gap-2.flex-wrap { gap:.5rem !important; }
+    @media(max-width:480px){
+      .filter-btn { font-size:.72rem !important; padding:.3rem .7rem !important; }
+    }
+
+    /* Horizontal event cards — stack on mobile */
+    @media(max-width:640px){
+      .event-card-h {
+        flex-direction: column !important;
+        min-height: unset !important;
+      }
+      .event-card-h .ec-img {
+        width: 100% !important;
+        min-width: unset !important;
+        min-height: 200px !important;
+      }
+      .event-card-h .ec-body {
+        padding: 1.1rem !important;
+      }
+    }
+
+    /* Contact form — lg:grid-cols-5 becomes 1-col on tablet */
+    @media(max-width:1023px){
+      .grid.lg\:grid-cols-5 {
+        grid-template-columns: 1fr !important;
+      }
+    }
+    @media(max-width:639px){
+      .grid.sm\:grid-cols-2 {
+        grid-template-columns: 1fr !important;
+      }
+      .grid.lg\:grid-cols-4 {
+        grid-template-columns: 1fr 1fr !important;
+      }
+    }
+
+    /* Services tabs — scroll horizontally on mobile */
+    @media(max-width:640px){
+      .tabs-wrap, [class*="tabs"], .flex.gap-1.overflow-x-auto,
+      .flex.border-b {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none !important;
+        flex-wrap: nowrap !important;
+        padding-bottom: 1px;
+      }
+      .tab-btn {
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+        font-size: .8rem !important;
+      }
+    }
+
+    /* Services tab content — stack image+text on mobile */
+    @media(max-width:767px){
+      .grid.lg\:grid-cols-2 {
+        grid-template-columns: 1fr !important;
+      }
+      .gap-16 { gap: 2.5rem !important; }
+      .gap-12 { gap: 2rem !important; }
+    }
+
+    /* Pricing cards — single col on mobile */
+    @media(max-width:767px){
+      .grid.md\:grid-cols-3 {
+        grid-template-columns: 1fr !important;
+      }
+      .pricing-card.featured { transform: none !important; }
+    }
+
+    /* Calendar — shrink cells on mobile */
+    @media(max-width:600px){
+      .calendar-day {
+        min-height: 44px !important;
+        padding: .25rem !important;
+      }
+      .calendar-day .text-sm { font-size: .65rem !important; }
+      .day-event-dot { display: none !important; }
+      .calendar-grid { gap: 2px !important; }
+    }
+
+    /* Gallery masonry — 2 col → 1 col on small mobile */
+    @media(max-width:400px){
+      #masonry-grid { column-count: 1 !important; }
+    }
+
+    /* Featured gallery strip — already has media query, ensure side-stack */
+    @media(max-width:768px){
+      .featured-strip { grid-template-columns: 1fr !important; }
+      .side-stack { flex-direction: row !important; gap: 8px !important; }
+      .featured-strip .side-img img { min-height: 130px !important; }
+    }
+    @media(max-width:480px){
+      .side-stack { flex-direction: column !important; }
+    }
+
+    /* Supplier circle cards — 2 col on mobile */
+    @media(max-width:640px){
+      .doc-circle { width: min(280px, 86vw) !important; height: min(280px, 86vw) !important; }
+    }
+    @media(max-width:340px){
+      .doc-circle h3 { font-size:.8rem !important; }
+      .doc-circle p { font-size:.7rem !important; }
+    }
+
+    /* Timeline — already alternating; force left-aligned on mobile */
+    @media(max-width:767px){
+      .tl-item { flex-direction: column !important; text-align: left !important; }
+      .tl-item:nth-child(even) { flex-direction: column !important; }
+      .tl-item:nth-child(even) .tl-content { text-align: left !important; }
+      .tl-line { left: 1.5rem !important; }
+    }
+
+    /* Team cards grid */
+    @media(max-width:639px){
+      .grid.sm\:grid-cols-2.lg\:grid-cols-4 {
+        grid-template-columns: 1fr 1fr !important;
+      }
+    }
+    @media(max-width:380px){
+      .grid.sm\:grid-cols-2.lg\:grid-cols-4 {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    /* Partners logo grid */
+    @media(max-width:480px){
+      .grid.grid-cols-3.md\:grid-cols-5,
+      .grid.grid-cols-3.md\:grid-cols-6 {
+        grid-template-columns: 1fr 1fr !important;
+      }
+    }
+
+    /* Map section — stack on mobile */
+    @media(max-width:767px){
+      .grid.lg\:grid-cols-3 {
+        grid-template-columns: 1fr !important;
+      }
+      .map-embed iframe { height: 260px !important; }
+    }
+
+    /* Form — full width inputs always */
+    .form-input, .form-select, .form-textarea { width: 100% !important; box-sizing: border-box; }
+
+    /* Countdown timer — wrap on very small */
+    @media(max-width:400px){
+      .countdown-grid, .flex.gap-4.justify-center {
+        gap: .5rem !important;
+      }
+      .countdown-block, [class*="countdown"] div {
+        min-width: 52px !important;
+        padding: .5rem !important;
+      }
+    }
+
+    /* Lightbox — full screen on all mobile */
+    @media(max-width:640px){
+      #lightbox-content img { max-height: 65vw !important; }
+    }
+
+    /* Glow blobs — hide on mobile to prevent overflow */
+    @media(max-width:640px){
+      .glow-blob { display: none !important; }
+    }
+
+    /* Page section vertical padding clamp */
+    .py-28 { padding-top: clamp(3rem, 7vw, 7rem); padding-bottom: clamp(3rem, 7vw, 7rem); }
+    .py-20 { padding-top: clamp(2.5rem, 5vw, 5rem); padding-bottom: clamp(2.5rem, 5vw, 5rem); }
+
+    /* Prevent any horizontal scroll bleed */
+    body { overflow-x: hidden !important; }
+    img, video, iframe { max-width: 100%; }
+
+
+    /* Nav container fluid padding */
+    @media(max-width:640px){
+      #navbar > div { padding-left:1rem !important; padding-right:1rem !important; }
+    }
+    /* Images never overflow */
+    img { max-width:100%; height:auto; }
+    /* Buttons on small screens */
+    @media(max-width:360px){
+      .btn-primary, .btn-outline { font-size:.8rem !important; padding:.5rem .9rem !important; }
+    }
+    /* Section label — wrap on tiny screens */
+    .section-label { flex-wrap:wrap; }
+
+    /* ── END RESPONSIVE ── */
+
   </style>
 </head>
 <body>
 
-<!-- ══════════════════════════════════════
-     NAVIGATION
-════════════════════════════════════════ -->
+<!-- ═══════════════════════════════════
+     NAV
+═══════════════════════════════════ -->
 <nav id="navbar" class="py-4">
   <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
-    <!-- Logo -->
-    <a href="/" class="nav-logo flex items-center gap-2">
-      <img src="/SRC/mgihub.jpeg" alt="MG Innovation Hub" style="height:48px;width:auto;object-fit:contain;display:block;"/>
+    <a href="index.html" class="nav-logo flex items-center">
+      <img src="/SRC/mgihub.jpeg" alt="MG Innovation Hub"/>
     </a>
 
-    <!-- Desktop Links -->
     <div class="hidden md:flex items-center gap-8">
       <a href="/" class="nav-link">Home</a>
       <a href="/Pages/About.html" class="nav-link">About</a>
@@ -240,40 +502,36 @@
       <a href="/Pages/Contact.html" class="nav-link">Contact</a>
     </div>
 
-    <!-- CTA + Toggle + Hamburger -->
     <div class="flex items-center gap-3">
-      <!-- Theme Toggle -->
       <div class="theme-toggle-wrap">
         <span class="theme-icon" id="icon-moon">🌙</span>
-        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark mode"></button>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"></button>
         <span class="theme-icon" id="icon-sun">☀️</span>
       </div>
-      <a href="/Pages/Contact.html" class="btn-primary hidden md:inline-block">Get Started</a>
+      <a href="#cta" class="btn-primary hidden md:inline-block">Become a Supplier</a>
       <button id="hamburger" class="md:hidden flex flex-col gap-1.5 p-1" aria-label="Menu">
-        <span class="w-6 h-0.5 bg-white transition-all" id="h1"></span>
-        <span class="w-6 h-0.5 bg-white transition-all" id="h2"></span>
-        <span class="w-4 h-0.5 bg-white transition-all" id="h3"></span>
+        <span class="w-6 h-0.5 bg-white transition-all"></span>
+        <span class="w-6 h-0.5 bg-white transition-all"></span>
+        <span class="w-4 h-0.5 bg-white transition-all"></span>
       </button>
     </div>
   </div>
-
-  <!-- Mobile Menu -->
   <div id="mobile-menu">
-    <a href="/" class="nav-link text-lg">Home</a>
+     <a href="/" class="nav-link text-lg">Home</a>
     <a href="/Pages/About.html" class="nav-link text-lg">About</a>
     <a href="/Pages/Services.html" class="nav-link text-lg">Services</a>
     <a href="/Pages/Supplier.html" class="nav-link text-lg">Suppliers</a>
     <a href="/Pages/Events.html" class="nav-link text-lg">Events</a>
     <a href="/Pages/Gallery.html" class="nav-link text-lg">Gallery</a>
     <a href="/Pages/Contact.html" class="nav-link text-lg">Contact</a>
-    <a href="/Pages/Contact.html" class="btn-primary text-center mt-2">Get Started</a>
+    <a href="/Pages/Contact.html" class="btn-primary text-center mt-2">Become a Supplier</a>
   </div>
 </nav>
 
 <!-- ═══════════════════════════════════
      HERO
 ═══════════════════════════════════ -->
-<section class="page-hero pt-24">
+<section class="page-hero" style="padding-top:calc(var(--nav-h) + 3rem);">
   <div class="hero-bg"></div>
   <div class="hero-overlay"></div>
   <div class="hero-grid"></div>
@@ -282,7 +540,7 @@
 
   <div class="relative z-10 max-w-7xl mx-auto px-6 w-full">
     <p class="breadcrumb mb-4">
-      <a href="/" class="hover:text-white transition-colors">Home</a>
+      <a href="index.html" class="hover:text-white transition-colors">Home</a>
       &nbsp;/&nbsp;<span>Suppliers</span>
     </p>
     <p class="section-label reveal">Supplier Hub</p>
@@ -291,7 +549,7 @@
       Powering the Hub<br>from the <span style="color:var(--mg-electric)">Ground Up.</span>
     </h1>
     <p class="reveal reveal-delay-2 mt-5 max-w-xl text-white/55 text-lg leading-relaxed">
-      MG Innovation Hub is built on a trusted network of local suppliers and service partners in Nakuru. Download our supplier documents, understand our standards, and apply to join the ecosystem.
+      MG Innovation Hub is built on a trusted network of local suppliers and service partners in Nakuru. Download our supplier documents, understand our standards and apply to join the ecosystem.
     </p>
     <div class="reveal reveal-delay-3 mt-8 flex gap-3 flex-wrap">
       <a href="#documents"  class="btn-primary px-6 py-3">Supplier Documents</a>
@@ -308,6 +566,7 @@
     <span>Supplier Code of Conduct &nbsp;<b>✦</b></span>
     <span>Procurement Policy &nbsp;<b>✦</b></span>
     <span>Application Form &nbsp;<b>✦</b></span>
+    <span>14-Day Payment Terms &nbsp;<b>✦</b></span>
     <span>Nakuru, Kenya &nbsp;<b>✦</b></span>
     <span>Verified Suppliers &nbsp;<b>✦</b></span>
     <span>KRA Compliant &nbsp;<b>✦</b></span>
@@ -315,6 +574,7 @@
     <span>Supplier Code of Conduct &nbsp;<b>✦</b></span>
     <span>Procurement Policy &nbsp;<b>✦</b></span>
     <span>Application Form &nbsp;<b>✦</b></span>
+    <span>14-Day Payment Terms &nbsp;<b>✦</b></span>
     <span>Nakuru, Kenya &nbsp;<b>✦</b></span>
     <span>Verified Suppliers &nbsp;<b>✦</b></span>
     <span>KRA Compliant &nbsp;<b>✦</b></span>
@@ -344,38 +604,38 @@
 
       <!-- 1 — Supplier Application Form -->
       <a href="https://drive.google.com/file/d/1wQ3uLxgqAaiBk_hw6HVcx3j0mMBYON40/view"
-         download="Advert Details"
+         download="MG-Supplier-Application-Form.pdf"
          class="doc-circle c1" title="Download Supplier Application Form">
         <span class="doc-icon">📋</span>
         <h3>Advert Details</h3>
-        <span class="dl-label">⬇ Download PDF</span>
+        <span class="dl-label"><span>⬇ Download PDF</span></span>
       </a>
 
       <!-- 2 — Supplier Code of Conduct -->
       <a href="https://drive.google.com/file/d/1hCT_-1ivuDVzSaQE1LwNwo1fvfl1AKKE/view"
-         download="Pre-Qualifications"
+         download="MG-Supplier-Code-of-Conduct.pdf"
          class="doc-circle c2" title="Download Supplier Code of Conduct">
-        <span class="doc-icon">📜</span>
+        <span class="doc-icon"></span>
         <h3>Pre-Qualifications</h3>
-        <span class="dl-label">⬇ Download PDF</span>
+        <span class="dl-label"><span>⬇ Download PDF</span></span>
       </a>
 
       <!-- 3 — Procurement Policy -->
       <a href="https://drive.google.com/file/d/1lLrOy_3ScVlw88g_teTKnf1uAosLO2V2/view"
-         download="MG-CBQ"
+         download="MG-Procurement-Policy.pdf"
          class="doc-circle c3" title="Download Procurement Policy">
-        <span class="doc-icon">📑</span>
+        <span class="doc-icon"></span>
         <h3>MG-CBQ</h3>
-        <span class="dl-label">⬇ Download PDF</span>
+        <span class="dl-label"><span>⬇ Download PDF</span></span>
       </a>
 
       <!-- 4 — Supplier Terms & Conditions -->
       <a href="https://drive.google.com/file/d/1Fh95hTaMTiuyz10UamhZx4Zk6pDjPnky/view"
-         download="Self Declaration Form"
+         download="MG-Supplier-Terms-Conditions.pdf"
          class="doc-circle c4" title="Download Terms & Conditions">
-        <span class="doc-icon">⚖️</span>
+        <span class="doc-icon"></span>
         <h3>Self Declaration Form</h3>
-        <span class="dl-label">⬇ Download PDF</span>
+        <span class="dl-label"><span>⬇ Download PDF</span></span>
       </a>
 
     </div>
@@ -403,7 +663,7 @@
         Our Supplier <span class="hl">Standards.</span>
       </h2>
       <p class="mt-4 text-[var(--mg-text-muted)] max-w-xl mx-auto reveal reveal-delay-2">
-        Every supplier working with MG Innovation Hub is expected to uphold these standards — no exceptions. They protect our community, your reputation, and the quality of everything we build together.
+        Every supplier working with MG Innovation Hub is expected to uphold these standards no exceptions. They protect our community, your reputation and the quality of everything we build together.
       </p>
     </div>
 
@@ -411,7 +671,6 @@
 
       <div class="standard-card reveal">
         <div class="std-num">01</div>
-        <div class="text-2xl mb-3">✅</div>
         <h3 class="syne font-bold text-base mb-2">Legal Compliance</h3>
         <p class="text-[var(--mg-text-muted)] text-sm leading-relaxed">
           All suppliers must hold valid KRA PIN, Tax Compliance Certificate and business registration documents. Compliance with Kenyan labour law is mandatory.
@@ -420,7 +679,6 @@
 
       <div class="standard-card reveal reveal-delay-1">
         <div class="std-num">02</div>
-        <div class="text-2xl mb-3">🤝</div>
         <h3 class="syne font-bold text-base mb-2">Integrity &amp; Ethics</h3>
         <p class="text-[var(--mg-text-muted)] text-sm leading-relaxed">
           Zero tolerance for bribery, corruption or fraudulent practices. Suppliers must sign and uphold the MG Supplier Code of Conduct before any contract is awarded.
@@ -429,34 +687,30 @@
 
       <div class="standard-card reveal reveal-delay-2">
         <div class="std-num">03</div>
-        <div class="text-2xl mb-3">🏆</div>
         <h3 class="syne font-bold text-base mb-2">Quality of Delivery</h3>
         <p class="text-[var(--mg-text-muted)] text-sm leading-relaxed">
-          Products and services must meet agreed specifications. We operate SLA-based contracts — consistent underperformance results in offboarding with written notice.
+          Products and services must meet agreed specifications. We operate SLA based contracts consistent underperformance results in offboarding with written notice.
         </p>
       </div>
 
       <div class="standard-card reveal">
         <div class="std-num">04</div>
-        <div class="text-2xl mb-3">⏱️</div>
         <h3 class="syne font-bold text-base mb-2">Timeliness</h3>
         <p class="text-[var(--mg-text-muted)] text-sm leading-relaxed">
-          On-time delivery is a core KPI for all supplier relationships. Delays must be communicated at least 48 hours in advance with a revised delivery plan.
+          On time delivery is a core KPI for all supplier relationships. Delays must be communicated at least 48 hours in advance with a revised delivery plan.
         </p>
       </div>
 
       <div class="standard-card reveal reveal-delay-1">
         <div class="std-num">05</div>
-        <div class="text-2xl mb-3">🌍</div>
         <h3 class="syne font-bold text-base mb-2">Local &amp; Sustainable</h3>
         <p class="text-[var(--mg-text-muted)] text-sm leading-relaxed">
-          We prioritise Nakuru-based and Kenyan-owned businesses. Suppliers are encouraged to adopt environmentally responsible practices in their operations.
+          We prioritise Nakuru based and Kenyan owned businesses. Suppliers are encouraged to adopt environmentally responsible practices in their operations.
         </p>
       </div>
 
       <div class="standard-card reveal reveal-delay-2">
         <div class="std-num">06</div>
-        <div class="text-2xl mb-3">🔒</div>
         <h3 class="syne font-bold text-base mb-2">Data &amp; Confidentiality</h3>
         <p class="text-[var(--mg-text-muted)] text-sm leading-relaxed">
           Suppliers must safeguard all MG Innovation Hub data they access. NDAs are required for any supplier with access to member, financial or operational information.
@@ -466,19 +720,19 @@
     </div>
 
     <!-- Payment promise -->
-    <!-- <div class="mt-12 p-6 border border-[var(--mg-electric)] rounded-sm reveal"
+    <div class="mt-12 p-6 border border-[var(--mg-electric)] rounded-sm reveal"
          style="background:rgba(0,184,204,.05)">
       <div class="flex flex-col md:flex-row md:items-center gap-6">
         <div class="text-4xl flex-shrink-0">💳</div>
         <div>
           <h3 class="syne font-bold text-lg mb-1">Our Payment Promise</h3>
           <p class="text-[var(--mg-text-muted)] text-sm leading-relaxed max-w-2xl">
-            MG Innovation Hub pays all verified supplier invoices within <strong style="color:var(--mg-electric)">14 calendar days</strong> of receipt and approval — no 30-day, no 60-day terms. We respect your cashflow because we know what it means to be a small business in Kenya.
+            MG Innovation Hub pays all verified supplier invoices within <strong style="color:var(--mg-electric)">14 calendar days</strong> of receipt and approval no 30 day, no 60 day terms. We respect your cashflow because we know what it means to be a small business in Kenya.
           </p>
         </div>
         <a href="#cta" class="btn-primary px-5 py-2.5 flex-shrink-0 whitespace-nowrap">Apply Now</a>
       </div>
-    </div> -->
+    </div>
 
   </div>
 </section>
@@ -588,7 +842,7 @@
       Join 40+ Trusted Suppliers<br>Powering <span style="color:var(--mg-electric)">MG Innovation Hub.</span>
     </h2>
     <p class="mt-5 reveal reveal-delay-2" style="color:rgba(255,255,255,.55);font-size:1.05rem;max-width:36rem;margin:1.25rem auto 0">
-      Download the application form above, complete it, and email it to our procurement team. We will respond within 5 business days.
+      Download the application form above, complete it and email it to our procurement team. We will respond within 5 business days.
     </p>
 
     <!-- Steps -->
@@ -613,32 +867,29 @@
     <div class="mt-10 flex gap-4 justify-center flex-wrap reveal reveal-delay-4">
       <a href="docs/supplier-application-form.pdf" download="MG-Supplier-Application-Form.pdf"
          class="btn-primary text-base px-8 py-3">⬇ Download Application</a>
-      <a href="mailto:info@mgihub.com" class="btn-outline text-base px-8 py-3">Contact Procurement</a>
+      <a href="/Pages/Contact.html" class="btn-outline text-base px-8 py-3">Contact Procurement</a>
     </div>
 
     <p class="mt-6 text-white/30 text-xs reveal reveal-delay-4">
       Questions? Email
       <a href="mailto:info@mgihub.com" style="color:var(--mg-electric)" class="hover:underline">info@mgihub.com</a>
-      or call +254 790 885 761
+      or call +254 790 885 7761
     </p>
   </div>
 </section>
 
-<!-- ══════════════════════════════════════
+<!-- ═══════════════════════════════════
      FOOTER
-════════════════════════════════════════ -->
+═══════════════════════════════════ -->
 <footer class="relative z-10">
   <div class="max-w-7xl mx-auto px-6 py-16">
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
 
-      <!-- Brand -->
       <div class="lg:col-span-1">
         <a href="index.html" class="flex items-center gap-2 mb-4">
-          <img src="/SRC/mgihub.jpeg" alt="MG Innovation Hub" style="height:48px;width:48px;object-fit:contain;display:block;"/>
+          <img src="/SRC/mgihub.jpeg" alt="MG Innovation Hub" style="height:44px;width:auto;object-fit:contain;display:block;"/>
         </a>
-        <p class="text-white/40 text-sm leading-relaxed">
-          Africa's premier innovation ecosystem. Building the future, one breakthrough at a time.
-        </p>
+        <p class="text-white/40 text-sm leading-relaxed">Africa's premier innovation ecosystem, proudly rooted in Nakuru, Kenya.</p>
         <div class="flex gap-2 mt-5">
           <a href="https://x.com/MgIhub" class="social-btn" aria-label="Twitter">𝕏</a>
           <a href="https://www.linkedin.com/company/mg-innovation-hub-kenya/" class="social-btn" aria-label="LinkedIn">in</a>
@@ -649,7 +900,6 @@
         </div>
       </div>
 
-      <!-- Links -->
       <div>
         <h4 class="syne font-bold text-sm mb-4 tracking-wide">Company</h4>
         <ul class="space-y-2.5">
@@ -662,9 +912,9 @@
       </div>
 
       <div>
-        <h4 class="syne font-bold text-sm mb-4 tracking-wide">Services</h4>
+        <h4 class="syne font-bold text-sm mb-4 tracking-wide">Quick Links</h4>
         <ul class="space-y-2.5">
-          <li><a href="#services" class="footer-link">Entrepreneurship</a></li>
+            <li><a href="#services" class="footer-link">Entrepreneurship</a></li>
           <li><a href="#services" class="footer-link">Innovation labs</a></li>
           <li><a href="#services" class="footer-link">Digital Skills Training</a></li>
           <li><a href="#services" class="footer-link">Community & Events</a></li>
@@ -673,13 +923,12 @@
         </ul>
       </div>
 
-      <!-- Contact -->
       <div>
-        <h4 class="syne font-bold text-sm mb-4 tracking-wide">Contact</h4>
+        <h4 class="syne font-bold text-sm mb-4 tracking-wide">Procurement</h4>
         <ul class="space-y-3">
           <li class="text-white/40 text-sm flex gap-2 items-start">
-            <span class="text-[var(--mg-electric)] mt-0.5">📍</span>
-            Riva PLaza, Nakuru, Kenya
+            <span style="color:var(--mg-electric)" class="mt-0.5">📍</span>
+            Riva PLaza,Nakuru, Kenya
           </li>
           <li><a href="mailto:info@mgihub.com" class="footer-link text-sm">info@mgihub.com</a></li>
           <li><a href="tel:+254790885761" class="footer-link text-sm">+254 790 885 761</a></li>
@@ -687,22 +936,20 @@
         <div class="mt-5">
           <p class="text-white/25 text-xs mb-2">Newsletter</p>
           <div class="flex gap-2">
-            <input type="email" placeholder="your@email.com" id="footer-email"
+            <input type="email" id="footer-email" placeholder="your@email.com"
               class="flex-1 bg-white/5 border border-white/10 px-3 py-2 text-xs text-white placeholder-white/20 focus:outline-none focus:border-[var(--mg-electric)] transition-colors rounded-sm min-w-0"/>
-            <button onclick="handleFooterSub()" class="bg-[var(--mg-electric)] text-[var(--mg-ink)] px-3 py-2 text-xs font-bold syne rounded-sm hover:opacity-90 transition-opacity">→</button>
+            <button onclick="handleFooterSub()" class="px-3 py-2 text-xs font-bold syne rounded-sm"
+                    style="background:var(--mg-electric);color:var(--mg-ink)">→</button>
           </div>
-          <p id="footer-msg" class="text-[var(--mg-neon)] text-xs mt-1 hidden">✓ Subscribed!</p>
+          <p id="footer-msg" class="text-xs mt-1 hidden" style="color:var(--mg-neon)">✓ Subscribed!</p>
         </div>
       </div>
+
     </div>
   </div>
-
-  <!-- Bottom bar -->
-  <div class="border-t border-white/5">
+  <div class="border-t" style="border-color:rgba(255,255,255,.05)">
     <div class="max-w-7xl mx-auto px-6 py-5 flex flex-col sm:flex-row justify-between items-center gap-3">
-      <p class="text-white/25 text-xs">
-        © 2025 MG Innovation Hub Ltd. All rights reserved.
-      </p>
+      <p class="text-white/25 text-xs">© 2025 MG Innovation Hub Ltd. All rights reserved. Nakuru, Kenya.</p>
       <div class="flex gap-5">
         <a href="#" class="footer-link text-xs">Privacy Policy</a>
         <a href="#" class="footer-link text-xs">Terms of Use</a>
@@ -711,7 +958,6 @@
     </div>
   </div>
 </footer>
-
 
 <!-- ═══════════════════════════════════
      JAVASCRIPT
@@ -794,5 +1040,19 @@ function handleFooterSub(){
 var fe=document.getElementById('footer-email');
 if(fe) fe.addEventListener('keydown',function(e){ if(e.key==='Enter') handleFooterSub(); });
 </script>
+
+  <!-- Nav height → CSS variable (fixes hero offset on all screen sizes) -->
+  <script>
+    (function(){
+      function setNavH(){
+        var h = document.getElementById('navbar');
+        if(h) document.documentElement.style.setProperty('--nav-h', h.offsetHeight+'px');
+      }
+      setNavH();
+      window.addEventListener('resize', setNavH);
+      document.addEventListener('DOMContentLoaded', setNavH);
+      window.addEventListener('load', setNavH);
+    })();
+  </script>
 </body>
 </html>
