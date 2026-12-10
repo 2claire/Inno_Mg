@@ -712,6 +712,21 @@
       .tab-bar { grid-template-columns: repeat(2, 1fr); gap: .5rem !important; }
       .tab-bar .tab-btn { font-size: .8rem !important; min-height: 56px; }
     }
+  
+    /* ── MOBILE NAV FIX: stop page from growing wider than the phone (keeps toggle + menu button on screen) ── */
+    html, body { overflow-x: hidden; max-width: 100%; }
+    @supports (overflow: clip) { html, body { overflow-x: clip; } }
+    #navbar { left: 0; right: 0; width: 100%; max-width: 100%; }
+    #navbar > div { min-width: 0; }
+    @media (max-width: 639px) {
+      /* the "Team cards" rule was out-ranking the footer rule and forcing 2 columns */
+      footer .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-4 { grid-template-columns: 1fr !important; }
+      /* let grid/flex children shrink instead of stretching the page */
+      .grid > *, footer .grid > * { min-width: 0; }
+      footer, footer * { overflow-wrap: anywhere; }
+      footer input, footer button { max-width: 100%; }
+      #navbar .nav-logo img, #navbar a img { height: 42px !important; }
+    }
   </style>
 </head>
 <body>
@@ -722,12 +737,12 @@
 <nav id="navbar" class="py-4">
   <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
 
-    <a href="index.html" class="flex items-center gap-2">
+    <a href="/index.html" class="flex items-center gap-2">
       <img src="/SRC/mgihub.jpeg" alt="MG Innovation Hub" style="height:48px;width:auto;object-fit:contain;display:block;"/>
     </a>
 
     <div class="hidden md:flex items-center gap-8">
-       <a href="/" class="nav-link">Home</a>
+     <a href="/" class="nav-link">Home</a>
       <a href="/Pages/About.html" class="nav-link">About</a>
       <a href="/Pages/Services.html" class="nav-link">Services</a>
       <a href="/Pages/Supplier.html" class="nav-link">Suppliers</a>
@@ -774,7 +789,7 @@
 
   <div class="relative z-10 max-w-7xl mx-auto px-6 w-full">
     <p class="breadcrumb mb-4">
-      <a href="index.html" class="hover:text-white transition-colors">Home</a>
+      <a href="/index.html" class="hover:text-white transition-colors">Home</a>
       &nbsp;/&nbsp;<span>Services</span>
     </p>
     <p class="section-label reveal">What We Offer</p>
@@ -795,7 +810,6 @@
   <div class="ticker-inner">
     <span>Incubation &nbsp;<b>✦</b></span>
     <span>AI Bootcamps &nbsp;<b>✦</b></span>
-    <span>Co-working &nbsp;<b>✦</b></span>
     <span>Corporate Innovation &nbsp;<b>✦</b></span>
     <span>Investor Matchmaking &nbsp;<b>✦</b></span>
     <span>Community &amp; Events &nbsp;<b>✦</b></span>
@@ -803,7 +817,6 @@
     <span>Mentorship &nbsp;<b>✦</b></span>
     <span>Incubation &nbsp;<b>✦</b></span>
     <span>AI Bootcamps &nbsp;<b>✦</b></span>
-    <span>Co-working &nbsp;<b>✦</b></span>
     <span>Corporate Innovation &nbsp;<b>✦</b></span>
     <span>Investor Matchmaking &nbsp;<b>✦</b></span>
     <span>Community &amp; Events &nbsp;<b>✦</b></span>
@@ -854,7 +867,7 @@
 
     <!-- Tab Bar -->
     <div class="tab-bar mb-10 reveal">
-      <button class="tab-btn active" data-tab="incubation">🚀 Entrepreneurship</button>
+       <button class="tab-btn active" data-tab="incubation">🚀 Entrepreneurship</button>
       <button class="tab-btn" data-tab="workshops">🧠 Digital Skills & Trainings</button>
       <button class="tab-btn" data-tab="coworking">💼 Marketing & Access</button>
       <button class="tab-btn" data-tab="corporate">🌐Innovation Labs </button>
@@ -894,9 +907,8 @@
       </div>
     </div>
 
-
     <!-- ── WORKSHOPS ── -->
-   <div class="tab-panel" id="tab-workshops">
+      <div class="tab-panel" id="tab-workshops">
       <div class="grid lg:grid-cols-2 gap-10 items-center">
         <div>
           <span class="service-tag" style="background:rgba(182,255,78,.1);color:var(--mg-neon)">Skills Development</span>
@@ -907,24 +919,20 @@
           <p class="text-[var(--mg-text-muted)] leading-relaxed mb-6">
             Bootcamps run in 4-week and 8-week formats, evenings and weekends. Remote attendance available for 60% of sessions.
           </p>
-          <!-- <div class="grid grid-cols-2 gap-3 mb-8">
+          <div class="grid grid-cols-2 gap-3 mb-8">
             <div class="border border-[var(--mg-border)] p-3 rounded-sm">
-              <div class="syne font-bold text-sm mb-1" style="color:var(--mg-neon)">AI &amp; Machine Learning</div>
-              <div class="text-xs text-[var(--mg-text-muted)]">8 weeks · Next: Feb 2026</div>
+              <div class="syne font-bold text-sm mb-1" style="color:var(--mg-neon)">Digital Marketing</div>
             </div>
             <div class="border border-[var(--mg-border)] p-3 rounded-sm">
-              <div class="syne font-bold text-sm mb-1" style="color:var(--mg-neon)">Full-Stack Engineering</div>
-              <div class="text-xs text-[var(--mg-text-muted)]">8 weeks · Next: Mar 2026</div>
+              <div class="syne font-bold text-sm mb-1" style="color:var(--mg-neon)">Video Production</div>
             </div>
             <div class="border border-[var(--mg-border)] p-3 rounded-sm">
-              <div class="syne font-bold text-sm mb-1" style="color:var(--mg-neon)">Data Engineering</div>
-              <div class="text-xs text-[var(--mg-text-muted)]">4 weeks · Next: Jan 2026</div>
+              <div class="syne font-bold text-sm mb-1" style="color:var(--mg-neon)">Digital Literacy</div>
             </div>
             <div class="border border-[var(--mg-border)] p-3 rounded-sm">
-              <div class="syne font-bold text-sm mb-1" style="color:var(--mg-neon)">Product Management</div>
-              <div class="text-xs text-[var(--mg-text-muted)]">4 weeks · Next: Feb 2026</div>
+              <div class="syne font-bold text-sm mb-1" style="color:var(--mg-neon)">Entrepreneurship</div>
             </div>
-          </div> -->
+          </div>
           <a href="mailto:info@mgihub.com" class="btn-primary px-6 py-3">Reserve a Spot</a>
         </div>
         <div>
@@ -933,10 +941,8 @@
         </div>
       </div>
     </div>
-
-
     <!-- ── CO-WORKING ── -->
-    <div class="tab-panel" id="tab-coworking">
+     <div class="tab-panel" id="tab-coworking">
       <div class="grid lg:grid-cols-2 gap-10 items-center">
         <div>
           <span class="service-tag" style="background:rgba(255,107,43,.1);color:var(--mg-orange)">Workspace</span>
@@ -966,7 +972,7 @@
     </div>
 
     <!-- ── CORPORATE ── -->
-  <div class="tab-panel" id="tab-corporate">
+    <div class="tab-panel" id="tab-corporate">
       <div class="grid lg:grid-cols-2 gap-10 items-center">
         <div>
           <span class="service-tag" style="background:rgba(0,184,204,.12);color:var(--mg-electric)">Enterprise</span>
@@ -994,7 +1000,7 @@
     </div>
 
     <!-- ── INVESTORS ── -->
-   <div class="tab-panel" id="tab-investors">
+    <div class="tab-panel" id="tab-investors">
       <div class="grid lg:grid-cols-2 gap-10 items-center">
         <div>
           <span class="service-tag" style="background:rgba(182,255,78,.1);color:var(--mg-neon)">Capital</span>
@@ -1021,7 +1027,7 @@
     </div>
 
     <!-- ── COMMUNITY ── -->
-   <div class="tab-panel" id="tab-community">
+    <div class="tab-panel" id="tab-community">
       <div class="grid lg:grid-cols-2 gap-10 items-center">
         <div>
           <span class="service-tag" style="background:rgba(255,107,43,.1);color:var(--mg-orange)">Network</span>
@@ -1052,10 +1058,8 @@
       </div>
     </div>
 
-
   </div>
 </section>
-
 
 <!-- ══════════════════════════════════════
      FAQ
@@ -1078,7 +1082,7 @@
           <div class="faq-icon">+</div>
         </div>
         <div class="faq-a">
-          No, MG Innovation Hub does not take any equity from startups in our incubation program. We believe founders should retain full ownership of their companies. Our incubation fees are program based and clearly outlined during the application process.
+          No MG Innovation Hub does not take any equity from startups in our incubation program. We believe founders should retain full ownership of their companies. Our incubation fees are program-based and clearly outlined during the application process.
         </div>
       </div>
 
@@ -1088,7 +1092,7 @@
           <div class="faq-icon">+</div>
         </div>
         <div class="faq-a">
-          We work with founders from idea stage all the way to Series A. Most cohort members are pre-seed or seed stage they have a clear problem, some early validation and a team. We also have a "pre-incubation" track for solo founders still forming their team.
+          We work with founders from idea stage all the way to Series A. Most cohort members are pre-seed or seed stage they have a clear problem some early validation and a team. We also have a "pre-incubation" track for solo founders still forming their team.
         </div>
       </div>
 
@@ -1098,7 +1102,7 @@
           <div class="faq-icon">+</div>
         </div>
         <div class="faq-a">
-          Absolutely. Our bootcamps and workshops are open to the public. You don't need a membership to enroll  just register and pay the bootcamp fee. Existing members get a 10% discount on all workshops.
+          Absolutely. Our bootcamps and workshops are open to the public. You don't need a membership to enroll just register and pay the bootcamp fee. Existing members get a 10% discount on all workshops.
         </div>
       </div>
 
@@ -1118,7 +1122,17 @@
           <div class="faq-icon">+</div>
         </div>
         <div class="faq-a">
-          Investor matchmaking is available to active incubation cohort members and Pro/Scale. Your account manager will assess your funding readiness and match you to appropriate investors based on your sector, stage and raise size. We never make cold introductions every intro is warm and pre-qualified on both sides.
+          Investor matchmaking is available to active incubation cohort members and Pro/Scale co-working members. Your account manager will assess your funding readiness and match you to appropriate investors based on your sector, stage and raise size. We never make cold introductions every intro is warm and pre-qualified on both sides.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Are there discounts for teams or NGOs?
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-a">
+          Yes. Teams of 3 or more get 10% off Programs. Registered NGOs and social enterprises get 10% off all programs. Contact us with proof of registration to access these rates.
         </div>
       </div>
 
@@ -1164,12 +1178,12 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
 
       <div class="lg:col-span-1">
-        <a href="index.html" class="flex items-center gap-2 mb-4">
+        <a href="/index.html" class="flex items-center gap-2 mb-4">
           <img src="/SRC/mgihub.jpeg" alt="MG Innovation Hub" style="height:48px;width:auto;object-fit:contain;display:block;"/>
         </a>
         <p class="text-white/40 text-sm leading-relaxed">Africa's premier innovation ecosystem. Building the future one breakthrough at a time.</p>
         <div class="flex gap-2 mt-5">
-          <a href="https://x.com/MgIhub" class="social-btn" aria-label="Twitter">𝕏</a>
+           <a href="https://x.com/MgIhub" class="social-btn" aria-label="Twitter">𝕏</a>
           <a href="https://www.linkedin.com/company/mg-innovation-hub-kenya/" class="social-btn" aria-label="LinkedIn">in</a>
           <a href="https://www.instagram.com/mgihub?igsh=MWdsMDQ4ejFxYno3YQ==" class="social-btn" aria-label="Instagram">◎</a>
           <a href="https://www.facebook.com/share/1DZTvBLJVX/" class="social-btn" aria-label="Facebook">F</a>
@@ -1181,7 +1195,7 @@
       <div>
         <h4 class="syne font-bold text-sm mb-4 tracking-wide">Company</h4>
         <ul class="space-y-2.5">
-            <li><a href="/Pages/About.html" class="footer-link">About Us</a></li>
+          <li><a href="/Pages/About.html" class="footer-link">About Us</a></li>
           <li><a href="/Pages/Services.html" class="footer-link">Services</a></li>
           <li><a href="/Pages/Events.html" class="footer-link">Events</a></li>
           <li><a href="/Pages/Supplier.html" class="footer-link">Suppliers</a></li>
@@ -1192,7 +1206,7 @@
       <div>
         <h4 class="syne font-bold text-sm mb-4 tracking-wide">Services</h4>
         <ul class="space-y-2.5">
-          <li><a href="#services" class="footer-link">Entrepreneurship</a></li>
+           <li><a href="#services" class="footer-link">Entrepreneurship</a></li>
           <li><a href="#services" class="footer-link">Innovation labs</a></li>
           <li><a href="#services" class="footer-link">Digital Skills Training</a></li>
           <li><a href="#services" class="footer-link">Community & Events</a></li>
@@ -1205,10 +1219,10 @@
         <h4 class="syne font-bold text-sm mb-4 tracking-wide">Contact</h4>
         <ul class="space-y-3">
           <li class="text-white/40 text-sm flex gap-2 items-start">
-            <span style="color:var(--mg-electric)" class="mt-0.5">📍</span> Riva PLaza, Nakuru, Kenya
+            <span style="color:var(--mg-electric)" class="mt-0.5">📍</span> Riva PLaza,Nakuru, Kenya
           </li>
           <li><a href="mailto:info@mgihub.com" class="footer-link text-sm">info@mgihub.com</a></li>
-          <li><a href="tel:+254790885761" class="footer-link text-sm">+254 790 885 761</a></li>
+          <li><a href="tel:+254790885761" class="footer-link text-sm">+254 790885761</a></li>
         </ul>
         <div class="mt-5">
           <p class="text-white/25 text-xs mb-2">Newsletter</p>

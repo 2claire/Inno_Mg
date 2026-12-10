@@ -138,7 +138,7 @@
 
     /* ── PAGE HERO ── */
     .page-hero{ position:relative; min-height:520px; overflow:hidden; display:flex; align-items:flex-end; padding-bottom:5rem; }
-    .hero-bg{ position:absolute; inset:0; background-image:url('/SRC/Summit/Idea11.jpg'); background-size:cover; background-position:center; filter:brightness(.2); }
+    .hero-bg{ position:absolute; inset:0; background-image:url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1600&q=80'); background-size:cover; background-position:center; filter:brightness(.2); }
     .hero-overlay{ position:absolute; inset:0; background:linear-gradient(135deg,rgba(0,10,30,.8) 0%,rgba(0,184,204,.04) 100%); }
     .hero-grid{ position:absolute; inset:0; pointer-events:none; opacity:.05; background-image:linear-gradient(rgba(0,229,255,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.5) 1px,transparent 1px); background-size:60px 60px; }
     .breadcrumb{ font-size:.75rem; color:rgba(255,255,255,.35); letter-spacing:.08em; }
@@ -513,46 +513,6 @@
 
     /* ── END RESPONSIVE ── */
 
-  
-    /* ── NAV & TOGGLE VISIBILITY FIXES ─────────────────────────── */
-    /* Navbar always on top of everything */
-    #navbar { z-index: 200 !important; }
-
-    /* Mobile menu below nav, full width, above content */
-    #mobile-menu { z-index: 199 !important; width: 100%; }
-
-    /* Theme toggle and hamburger: never shrink, never clip, always tapable */
-    .theme-toggle-wrap {
-      flex-shrink: 0 !important;
-      position: relative !important;
-      z-index: 201 !important;
-    }
-    #hamburger {
-      flex-shrink: 0 !important;
-      position: relative !important;
-      z-index: 201 !important;
-    }
-
-    /* Nav right cluster (toggle + CTA + hamburger): never shrink */
-    #navbar > div > div:last-child {
-      flex-shrink: 0 !important;
-      display: flex !important;
-      align-items: center !important;
-    }
-
-    /* On very small screens: reduce gap so toggle doesn't get pushed off */
-    @media (max-width: 360px) {
-      #navbar > div { gap: 0.5rem !important; }
-      #navbar > div > div:last-child { gap: 0.4rem !important; }
-      .theme-toggle { width: 36px !important; height: 20px !important; }
-      .theme-toggle::before { width: 14px !important; height: 14px !important; }
-      html.light .theme-toggle::before { transform: translateX(16px) !important; }
-      .theme-icon { font-size: .7rem !important; }
-    }
-
-    /* Prevent any page content from covering the fixed nav */
-    body > *:not(#navbar):not(script) { position: relative; }
-
   </style>
 </head>
 <body>
@@ -562,7 +522,7 @@
 ════════════════════════════════════════ -->
 <nav id="navbar" class="py-4">
   <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
-    <a href="index.html" class="flex items-center gap-2">
+    <a href="/index.html" class="flex items-center gap-2">
       <img src="/SRC/mgihub.jpeg" alt="MG Innovation Hub" style="height:48px;width:auto;object-fit:contain;display:block;"/>
     </a>
 
@@ -592,7 +552,7 @@
   </div>
 
   <div id="mobile-menu">
-    <a href="/" class="nav-link text-lg">Home</a>
+      <a href="/" class="nav-link text-lg">Home</a>
     <a href="/Pages/About.html" class="nav-link text-lg">About</a>
     <a href="/Pages/Services.html" class="nav-link text-lg">Services</a>
     <a href="/Pages/Supplier.html" class="nav-link text-lg">Suppliers</a>
@@ -623,7 +583,7 @@
       Where the<br><span style="color:var(--mg-electric)">Community</span> Sparks.
     </h1>
     <p class="reveal reveal-delay-2 mt-5 max-w-xl text-white/55 text-lg leading-relaxed">
-      Pitch nights, bootcamps, summits, demo days and cross-border tours. MG Innovation Hub runs 5+ events a year that keep East Africa's tech ecosystem in motion.
+      Pitch nights, bootcamps, summits, demo days and cross-border tours MG Innovation Hub runs 5+ events a year that keep East Africa's tech ecosystem in motion.
     </p>
     <div class="reveal reveal-delay-3 mt-8 flex gap-3 flex-wrap">
       <a href="#upcoming" class="btn-primary px-6 py-3">Browse Events</a>
@@ -665,7 +625,7 @@
   <div class="max-w-7xl mx-auto px-6">
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
       <div class="stat-card reveal text-center">
-        <div class="stat-value counter" data-target="5" data-suffix="+">0</div>
+        <div class="stat-value counter" data-target="80" data-suffix="+">0</div>
         <div class="text-[var(--mg-text-muted)] text-sm mt-2">Events Per Year</div>
       </div>
       <div class="stat-card reveal reveal-delay-1 text-center">
@@ -673,12 +633,12 @@
         <div class="text-[var(--mg-text-muted)] text-sm mt-2">Avg. Attendees / Summit</div>
       </div>
       <div class="stat-card reveal reveal-delay-2 text-center">
-        <div class="stat-value counter" data-target="20" data-suffix="+">0</div>
+        <div class="stat-value counter" data-target="200" data-suffix="+">0</div>
         <div class="text-[var(--mg-text-muted)] text-sm mt-2">Investors in Network</div>
       </div>
       <div class="stat-card reveal reveal-delay-3 text-center">
         <div class="stat-value counter" data-target="7" data-suffix="">0</div>
-        <div class="text-[var(--mg-text-muted)] text-sm mt-2">Counties Covered</div>
+        <div class="text-[var(--mg-text-muted)] text-sm mt-2">Countries Covered</div>
       </div>
     </div>
   </div>
@@ -697,7 +657,7 @@
         <!-- Image -->
         <div class="relative h-72 lg:h-auto overflow-hidden">
           <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=900&q=80"
-               alt="MG Summit 2027" class="featured-thumb w-full h-full object-cover"/>
+               alt="MG Summit 2026" class="featured-thumb w-full h-full object-cover"/>
           <div class="absolute inset-0 bg-gradient-to-r from-transparent to-[var(--mg-surface)] hidden lg:block"></div>
           <div class="absolute top-4 left-4">
             <div class="event-date-badge">
@@ -709,26 +669,26 @@
         <!-- Content -->
         <div class="p-8 lg:p-10 flex flex-col justify-center">
           <span class="featured-tag">🔥 Flagship Event</span>
-          <h2 class="syne font-black text-3xl lg:text-4xl mb-3 leading-tight">MG Innovation<br>Summit 2027</h2>
+          <h2 class="syne font-black text-3xl lg:text-4xl mb-3 leading-tight">MG Innovation<br>Summit 2026</h2>
           <p class="text-[var(--mg-text-muted)] leading-relaxed mb-6">
-            East Africa's largest gathering of founders, investors, and innovators. Two days, five stages, 10+ speakers, 1,500+ attendees. If you only attend one event this year — make it this one.
+            East Africa's largest gathering of founders, investors and innovators. One days, One stage. If you only attend one event this year make it this one.
           </p>
           <div class="grid grid-cols-2 gap-3 mb-6 text-sm">
             <div class="event-meta-item">
               <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-              Yet to be annouced
+              Coming Soon
             </div>
             <div class="event-meta-item">
               <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
-              Nakuru, Yet to be annouced
+              Coming Soon!
             </div>
             <div class="event-meta-item">
               <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-              <!-- 8:00 AM – 8:00 PM --> Yet to be annouced
+              Yet To Be Announced
             </div>
             <div class="event-meta-item">
               <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              1,500 Attendees to be expected
+             Yet to be Registered
             </div>
           </div>
           <!-- Countdown -->
@@ -846,7 +806,22 @@
   html.light .event-card-h .ec-desc  { color: rgba(0,0,0,.6); }
   html.light .event-card-h .ec-meta-row { color: rgba(0,0,0,.55); }
   html.light .event-card-h { background: #fff; }
-</style>
+
+    /* ── MOBILE NAV FIX: stop page from growing wider than the phone (keeps toggle + menu button on screen) ── */
+    html, body { overflow-x: hidden; max-width: 100%; }
+    @supports (overflow: clip) { html, body { overflow-x: clip; } }
+    #navbar { left: 0; right: 0; width: 100%; max-width: 100%; }
+    #navbar > div { min-width: 0; }
+    @media (max-width: 639px) {
+      /* the "Team cards" rule was out-ranking the footer rule and forcing 2 columns */
+      footer .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-4 { grid-template-columns: 1fr !important; }
+      /* let grid/flex children shrink instead of stretching the page */
+      .grid > *, footer .grid > * { min-width: 0; }
+      footer, footer * { overflow-wrap: anywhere; }
+      footer input, footer button { max-width: 100%; }
+      #navbar .nav-logo img, #navbar a img { height: 42px !important; }
+    }
+  </style>
 
 <section id="upcoming" class="relative z-10 py-28">
   <div class="glow-blob w-[400px] h-[400px] -left-32 top-1/3" style="background:var(--mg-orange)"></div>
@@ -868,7 +843,6 @@
 
     <!-- Filter Pills -->
     <div class="flex gap-2 flex-wrap mb-10 reveal">
-      <button class="filter-btn active" data-filter="all">All Types</button>
       <button class="filter-btn" data-filter="summit">Summit</button>
       <button class="filter-btn" data-filter="pitch">Pitch Night</button>
       <button class="filter-btn" data-filter="bootcamp">Bootcamp</button>
@@ -879,6 +853,7 @@
 
     <!-- Events List — horizontal cards, one per row -->
     <div class="flex flex-col gap-5" id="events-grid">
+
 
       <!-- ── EVENT 1 — Tree Planting ── -->
       <div class="event-card-h reveal" data-type="workshop" onclick="openModal('pitch2')">
@@ -913,6 +888,7 @@
         </div>
       </div>
 
+
       <!-- ── EVENT 4 — Bootcamp ── -->
       <div class="event-card-h reveal" data-type="bootcamp" onclick="openModal('bootcamp')">
         <div class="ec-img">
@@ -945,6 +921,7 @@
           </div>
         </div>
       </div>
+
 
       <!-- ── EVENT 5 — Fireside ── -->
       <!-- <div class="event-card-h reveal" data-type="fireside" onclick="openModal('fireside1')">
@@ -979,6 +956,7 @@
         </div>
       </div> -->
     </div>
+
 
     <!-- No results message -->
     <p id="no-results" class="text-center text-[var(--mg-text-muted)] mt-12 hidden">
@@ -1041,7 +1019,9 @@
       <a href="#" class="btn-outline px-5 py-2.5 text-sm reveal reveal-delay-2">View Full Archive →</a>
     </div>
 
+
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
 
       <div class="past-card reveal">
         <img src="/SRC/Summit/Idea11.jpg" alt="Summit 2025" class="past-thumb"/>
@@ -1052,6 +1032,7 @@
         </div>
       </div>
 
+
       <div class="past-card reveal reveal-delay-1">
         <img src="/SRC/Community/kio10.jpg" alt="Bootcamp 2025" class="past-thumb"/>
         <div class="p-4">
@@ -1061,6 +1042,7 @@
         </div>
       </div>
 
+
       <div class="past-card reveal reveal-delay-2">
         <img src="/SRC/Community/creators4.jpg" alt="Master Class" class="past-thumb"/>
         <div class="p-4">
@@ -1069,6 +1051,7 @@
           <p class="text-xs text-[var(--mg-text-muted)] mt-1">120 participants · 5 Speakers</p>
         </div>
       </div>
+
 
     </div>
   </div>
@@ -1088,7 +1071,7 @@
       Get Events Straight<br><span style="color:var(--mg-electric)">to Your Inbox.</span>
     </h2>
     <p class="mt-4 reveal reveal-delay-2" style="color:rgba(255,255,255,.55)">
-      Weekly digest every Monday upcoming events, early-bird spots, speaker announcements, and community highlights. No noise, no spam.
+      Weekly digest every Monday upcoming events, early-bird spots, speaker announcements and community highlights. No noise no spam.
     </p>
     <div class="mt-8 max-w-md mx-auto reveal reveal-delay-3">
       <div class="flex flex-col sm:flex-row gap-3">
@@ -1112,9 +1095,9 @@
         <a href="index.html" class="flex items-center gap-2 mb-4">
           <img src="/SRC/mgihub.jpeg" alt="MG Innovation Hub" style="height:48px;width:auto;object-fit:contain;display:block;"/>
         </a>
-        <p class="text-white/40 text-sm leading-relaxed">Africa's premier innovation ecosystem. Building the future, one breakthrough at a time.</p>
+        <p class="text-white/40 text-sm leading-relaxed">Africa's premier innovation ecosystem. Building the future one breakthrough at a time.</p>
         <div class="flex gap-2 mt-5">
-          <a href="https://x.com/MgIhub" class="social-btn" aria-label="Twitter">𝕏</a>
+             <a href="https://x.com/MgIhub" class="social-btn" aria-label="Twitter">𝕏</a>
           <a href="https://www.linkedin.com/company/mg-innovation-hub-kenya/" class="social-btn" aria-label="LinkedIn">in</a>
           <a href="https://www.instagram.com/mgihub?igsh=MWdsMDQ4ejFxYno3YQ==" class="social-btn" aria-label="Instagram">◎</a>
           <a href="https://www.facebook.com/share/1DZTvBLJVX/" class="social-btn" aria-label="Facebook">F</a>
@@ -1124,8 +1107,8 @@
       </div>
       <div>
         <h4 class="syne font-bold text-sm mb-4 tracking-wide">Company</h4>
-         <ul class="space-y-2.5">
-          <li><a href="/Pages/About.html" class="footer-link">About Us</a></li>
+        <ul class="space-y-2.5">
+        <li><a href="/Pages/About.html" class="footer-link">About Us</a></li>
           <li><a href="/Pages/Services.html" class="footer-link">Services</a></li>
           <li><a href="/Pages/Events.html" class="footer-link">Events</a></li>
           <li><a href="/Pages/Supplier.html" class="footer-link">Suppliers</a></li>
@@ -1133,16 +1116,15 @@
         </ul>
       </div>
       <div>
-        <h4 class="syne font-bold text-sm mb-4 tracking-wide">Services</h4>
+        <h4 class="syne font-bold text-sm mb-4 tracking-wide">Events</h4>
         <ul class="space-y-2.5">
-          <li><a href="#services" class="footer-link">Entrepreneurship</a></li>
+           <li><a href="#services" class="footer-link">Entrepreneurship</a></li>
           <li><a href="#services" class="footer-link">Innovation labs</a></li>
           <li><a href="#services" class="footer-link">Digital Skills Training</a></li>
           <li><a href="#services" class="footer-link">Community & Events</a></li>
           <li><a href="#services" class="footer-link">Marketing &Access</a></li>
         <li><a href="#services" class="footer-link">Growth & Scaling</a></li>
         </ul>
-
       </div>
       <div>
         <h4 class="syne font-bold text-sm mb-4 tracking-wide">Contact</h4>
@@ -1286,7 +1268,6 @@ const events={
   '2026-07-05':[{label:'Tech Safari',dot:'dot-orange'}],
   '2026-07-12':[{label:'Pitch Night #33',dot:''}],
   '2026-07-18':[{label:'FinTech Hackathon',dot:'dot-neon'}],
-
 };
 
 let calYear=2026, calMonth=5; // 0-indexed, 11=December
@@ -1344,54 +1325,30 @@ renderCalendar();
 // ── MODAL ─────────────────────────────────
 const modalData={
   summit:{
-    title:'MG Innovation Summit 2025',
-    tag:'Summit · 15 June 2025',
+    title:'MG Innovation Summit 2026',
+    tag:'Summit · 14–15 June 2026',
     color:'var(--mg-orange)',
     body:`<p style="color:var(--mg-text-muted);font-size:.9rem;line-height:1.7;margin-bottom:1rem">East Africa's largest annual gathering of founders, investors, and innovators. Two full days across five curated stages — keynotes, panels, workshops, and networking that spans the continent.</p>
     <ul style="font-size:.875rem;color:var(--mg-text-muted);line-height:2;list-style:none;margin-bottom:1.2rem">
-      <li>📍 KICC, Nairobi &nbsp;|&nbsp; ⏰ 8:00 AM – 4:00 PM</li>
-      <li>🎤 80+ speakers &nbsp;|&nbsp; 👥 500+ attendees</li>
-      <li>💰 Free</li>
+      <li>📍 KICC, Nairobi &nbsp;|&nbsp; ⏰ 8:00 AM – 8:00 PM</li>
+      <li>🎤 80+ speakers &nbsp;|&nbsp; 👥 1,500+ attendees</li>
+      <li>💰 KES 2,500 early bird · KES 3,500 door</li>
     </ul>`,
-    btn:'RSVP Now'
+    btn:'Secure My Ticket'
   },
-  
   fireside1:{
     title:'Fireside: Building in Public',
     tag:'Fireside Chat · 20 June 2026',
     color:'var(--mg-neon)',
     body:`<p style="color:var(--mg-text-muted);font-size:.9rem;line-height:1.7;margin-bottom:1rem">An unfiltered conversation with two founders who documented every step of their zero-to-one journey publicly — the wins, the pivots, and the near-death moments.</p>
     <ul style="font-size:.875rem;color:var(--mg-text-muted);line-height:2;list-style:none;margin-bottom:1.2rem">
-      <li>📍 MG Hub Lounge + Livestream &nbsp;|&nbsp; ⏰ 7:30 PM – 8:30 PM</li>
+      <li>📍 MG Hub Lounge + Livestream &nbsp;|&nbsp; ⏰ 6:30 PM – 8:30 PM</li>
       <li>👥 In-person cap: 60 &nbsp;|&nbsp; 🎙 Livestreamed globally</li>
-      <li>💰 FREE </li>
+      <li>💰 FREE · RSVP for in-person seat</li>
     </ul>`,
     btn:'RSVP Now'
   },
-  ws1:{
-    title:'Intro to LLMs for Founders',
-    tag:'Workshop · 28 June 2026',
-    color:'var(--mg-electric)',
-    body:`<p style="color:var(--mg-text-muted);font-size:.9rem;line-height:1.7;margin-bottom:1rem">A practical half-day session designed for non-technical founders: understand how large language models work, identify high-value use cases for your product, and leave with a working proof-of-concept.</p>
-    <ul style="font-size:.875rem;color:var(--mg-text-muted);line-height:2;list-style:none;margin-bottom:1.2rem">
-      <li>📍 MG Hub Lab 2 &nbsp;|&nbsp; ⏰ 9:00 AM – 1:00 PM</li>
-      <li>👥 40 seats only &nbsp;|&nbsp; 💻 Bring your laptop</li>
-      <li>💰 KES 1,500 · Members get 20% off</li>
-    </ul>`,
-    btn:'Book My Seat'
-  },
-  tour1:{
-    title:'East Africa Tech Safari — Kigali',
-    tag:'Tech Tour · 5–7 July 2026',
-    color:'var(--mg-neon)',
-    body:`<p style="color:var(--mg-text-muted);font-size:.9rem;line-height:1.7;margin-bottom:1rem">A three-day cross-border immersion into Rwanda's thriving tech ecosystem. Visit 10+ startups, meet VCs, attend curated dinners, and build relationships that transcend borders.</p>
-    <ul style="font-size:.875rem;color:var(--mg-text-muted);line-height:2;list-style:none;margin-bottom:1.2rem">
-      <li>📍 Kigali, Rwanda &nbsp;|&nbsp; ⏰ 3-day programme</li>
-      <li>👥 25 participants max &nbsp;|&nbsp; ✈ Transport + hotel included</li>
-      <li>💰 KES 18,000 all-inclusive</li>
-    </ul>`,
-    btn:'Join the Safari'
-  }
+  
 };
 
 function openModal(key){

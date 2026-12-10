@@ -479,6 +479,21 @@
 
     /* ── END RESPONSIVE ── */
 
+  
+    /* ── MOBILE NAV FIX: stop page from growing wider than the phone (keeps toggle + menu button on screen) ── */
+    html, body { overflow-x: hidden; max-width: 100%; }
+    @supports (overflow: clip) { html, body { overflow-x: clip; } }
+    #navbar { left: 0; right: 0; width: 100%; max-width: 100%; }
+    #navbar > div { min-width: 0; }
+    @media (max-width: 639px) {
+      /* the "Team cards" rule was out-ranking the footer rule and forcing 2 columns */
+      footer .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-4 { grid-template-columns: 1fr !important; }
+      /* let grid/flex children shrink instead of stretching the page */
+      .grid > *, footer .grid > * { min-width: 0; }
+      footer, footer * { overflow-wrap: anywhere; }
+      footer input, footer button { max-width: 100%; }
+      #navbar .nav-logo img, #navbar a img { height: 42px !important; }
+    }
   </style>
 </head>
 <body>
@@ -488,7 +503,7 @@
 ═══════════════════════════════════ -->
 <nav id="navbar" class="py-4">
   <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
-    <a href="index.html" class="nav-logo flex items-center">
+    <a href="/index.html" class="nav-logo flex items-center">
       <img src="/SRC/mgihub.jpeg" alt="MG Innovation Hub"/>
     </a>
 
@@ -508,7 +523,7 @@
         <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"></button>
         <span class="theme-icon" id="icon-sun">☀️</span>
       </div>
-      <a href="#cta" class="btn-primary hidden md:inline-block">Become a Supplier</a>
+      <a href="/Pages/Contact.html" class="btn-primary hidden md:inline-block">Become a Supplier</a>
       <button id="hamburger" class="md:hidden flex flex-col gap-1.5 p-1" aria-label="Menu">
         <span class="w-6 h-0.5 bg-white transition-all"></span>
         <span class="w-6 h-0.5 bg-white transition-all"></span>
@@ -517,7 +532,7 @@
     </div>
   </div>
   <div id="mobile-menu">
-     <a href="/" class="nav-link text-lg">Home</a>
+   <a href="/" class="nav-link text-lg">Home</a>
     <a href="/Pages/About.html" class="nav-link text-lg">About</a>
     <a href="/Pages/Services.html" class="nav-link text-lg">Services</a>
     <a href="/Pages/Supplier.html" class="nav-link text-lg">Suppliers</a>
@@ -540,7 +555,7 @@
 
   <div class="relative z-10 max-w-7xl mx-auto px-6 w-full">
     <p class="breadcrumb mb-4">
-      <a href="index.html" class="hover:text-white transition-colors">Home</a>
+      <a href="/index.html" class="hover:text-white transition-colors">Home</a>
       &nbsp;/&nbsp;<span>Suppliers</span>
     </p>
     <p class="section-label reveal">Supplier Hub</p>
@@ -643,7 +658,7 @@
     <!-- Note -->
     <p class="text-center text-[var(--mg-text-muted)] text-sm mt-10 reveal">
       Files not downloading? Email
-      <a href="mailto:info@mgihub" style="color:var(--mg-electric)" class="hover:underline">info@mgihub</a>
+      <a href="mailto:info@mgihub.com" style="color:var(--mg-electric)" class="hover:underline">info@mgihub.com</a>
       and we will send them directly.
     </p>
 
@@ -689,7 +704,7 @@
         <div class="std-num">03</div>
         <h3 class="syne font-bold text-base mb-2">Quality of Delivery</h3>
         <p class="text-[var(--mg-text-muted)] text-sm leading-relaxed">
-          Products and services must meet agreed specifications. We operate SLA based contracts consistent underperformance results in offboarding with written notice.
+          Products and services must meet agreed specifications. We operate SLA-based contracts consistent underperformance results in offboarding with written notice.
         </p>
       </div>
 
@@ -713,7 +728,7 @@
         <div class="std-num">06</div>
         <h3 class="syne font-bold text-base mb-2">Data &amp; Confidentiality</h3>
         <p class="text-[var(--mg-text-muted)] text-sm leading-relaxed">
-          Suppliers must safeguard all MG Innovation Hub data they access. NDAs are required for any supplier with access to member, financial or operational information.
+          Suppliers must safeguard all MG Innovation Hub data they access. NDAs are required for any supplier with access to member financial or operational information.
         </p>
       </div>
 
@@ -727,7 +742,7 @@
         <div>
           <h3 class="syne font-bold text-lg mb-1">Our Payment Promise</h3>
           <p class="text-[var(--mg-text-muted)] text-sm leading-relaxed max-w-2xl">
-            MG Innovation Hub pays all verified supplier invoices within <strong style="color:var(--mg-electric)">14 calendar days</strong> of receipt and approval no 30 day, no 60 day terms. We respect your cashflow because we know what it means to be a small business in Kenya.
+            MG Innovation Hub pays all verified supplier invoices within <strong style="color:var(--mg-electric)">14 calendar days</strong> of receipt and approval — no 30-day, no 60-day terms. We respect your cashflow because we know what it means to be a small business in Kenya.
           </p>
         </div>
         <a href="#cta" class="btn-primary px-5 py-2.5 flex-shrink-0 whitespace-nowrap">Apply Now</a>
@@ -759,7 +774,7 @@
           <div class="faq-icon">+</div>
         </div>
         <div class="faq-a">
-          Any registered business in Kenya can apply. We prioritise Nakuru-based and Kenyan-owned businesses, but welcome applications from across East Africa for specialised services not locally available. You must hold valid KRA PIN and business registration documents.
+          Any registered business in Kenya can apply. We prioritise Nakuru based and Kenyan owned businesses but we welcome applications from across East Africa for specialised services not locally available. You must hold valid KRA PIN and business registration documents.
         </div>
       </div>
 
@@ -769,7 +784,7 @@
           <div class="faq-icon">+</div>
         </div>
         <div class="faq-a">
-          No — the application process and supplier directory listing are completely free. We do not charge any onboarding, registration or listing fees. Revenue from our supplier relationships comes only from actual contracts awarded.
+          No the application process and supplier directory listing are completely free. We do not charge any onboarding, registration or listing fees. Revenue from our supplier relationships comes only from actual contracts awarded.
         </div>
       </div>
 
@@ -779,7 +794,7 @@
           <div class="faq-icon">+</div>
         </div>
         <div class="faq-a">
-          Initial application review takes up to 5 business days. Full due diligence — including document verification, reference checks, and an optional site visit — takes up to 10 additional business days. You will receive a written response either way.
+          Initial application review takes up to 5 business days. Full due diligence including document verification, reference checks and an optional site visit takes up to 10 additional business days. You will receive a written response either way.
         </div>
       </div>
 
@@ -789,7 +804,7 @@
           <div class="faq-icon">+</div>
         </div>
         <div class="faq-a">
-          Download the Supplier Application Form above and complete it in full. You will also need to attach: Certificate of Incorporation or Business Name Registration, KRA PIN Certificate, Tax Compliance Certificate, company profile or capability statement, and at least two reference contacts from previous clients.
+          Download the Supplier Application Form above and complete it in full. You will also need to attach: Certificate of Incorporation or Business Name Registration, KRA PIN Certificate, Tax Compliance Certificate, company profile or capability statement and at least two reference contacts from previous clients.
         </div>
       </div>
 
@@ -799,7 +814,7 @@
           <div class="faq-icon">+</div>
         </div>
         <div class="faq-a">
-          All verified supplier invoices are paid within 14 calendar days of receipt and approval — no exceptions. We do not operate 30-day or 60-day payment cycles. Submit your invoice with correct bank details and our finance team will process it promptly.
+          All verified supplier invoices are paid within 14 calendar days of receipt and approval no exceptions. We do not operate 30-day or 60-day payment cycles. Submit your invoice with correct bank details and our finance team will process it promptly.
         </div>
       </div>
 
@@ -809,7 +824,7 @@
           <div class="faq-icon">+</div>
         </div>
         <div class="faq-a">
-          Absolutely — and we actively encourage it. MG alumni startups that offer relevant products or services are fast-tracked through the supplier application process. This is a core part of our commitment to circulating value within the Nakuru innovation ecosystem.
+          Absolutely and we actively encourage it. MG alumni startups that offer relevant products or services are fast-tracked through the supplier application process. This is a core part of our commitment to circulating value within the Nakuru innovation ecosystem.
         </div>
       </div>
 
@@ -819,7 +834,7 @@
           <div class="faq-icon">+</div>
         </div>
         <div class="faq-a">
-          Approved suppliers begin with a 3-month pilot contract with clear SLAs. If performance meets our benchmarks and community feedback is positive, you receive full Verified Supplier status, a preferred vendor agreement, and a promoted listing in our directory. Suppliers who underperform are offboarded with written feedback.
+          Approved suppliers begin with a 3-month pilot contract with clear SLAs. If performance meets our benchmarks and community feedback is positive you receive full Verified Supplier status a preferred vendor agreement and a promoted listing in our directory. Suppliers who underperform are offboarded with written feedback.
         </div>
       </div>
 
@@ -839,7 +854,7 @@
     <p class="section-label justify-center reveal" style="color:var(--mg-electric)">Ready to Partner?</p>
     <h2 class="reveal reveal-delay-1 mt-4"
         style="font-size:clamp(2.2rem,4vw,3.4rem);font-weight:800;line-height:1.1;color:#fff">
-      Join 40+ Trusted Suppliers<br>Powering <span style="color:var(--mg-electric)">MG Innovation Hub.</span>
+      Join 10+ Trusted Suppliers<br>Powering <span style="color:var(--mg-electric)">MG Innovation Hub.</span>
     </h2>
     <p class="mt-5 reveal reveal-delay-2" style="color:rgba(255,255,255,.55);font-size:1.05rem;max-width:36rem;margin:1.25rem auto 0">
       Download the application form above, complete it and email it to our procurement team. We will respond within 5 business days.
@@ -872,8 +887,8 @@
 
     <p class="mt-6 text-white/30 text-xs reveal reveal-delay-4">
       Questions? Email
-      <a href="mailto:info@mgihub.com" style="color:var(--mg-electric)" class="hover:underline">info@mgihub.com</a>
-      or call +254 790 885 7761
+      <a href="mailto:procurement@mginnovationhub.co" style="color:var(--mg-electric)" class="hover:underline">procurement@mginnovationhub.co</a>
+      or call +254 790 885 761
     </p>
   </div>
 </section>
@@ -886,7 +901,7 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
 
       <div class="lg:col-span-1">
-        <a href="index.html" class="flex items-center gap-2 mb-4">
+        <a href="/index.html" class="flex items-center gap-2 mb-4">
           <img src="/SRC/mgihub.jpeg" alt="MG Innovation Hub" style="height:44px;width:auto;object-fit:contain;display:block;"/>
         </a>
         <p class="text-white/40 text-sm leading-relaxed">Africa's premier innovation ecosystem, proudly rooted in Nakuru, Kenya.</p>
@@ -903,7 +918,7 @@
       <div>
         <h4 class="syne font-bold text-sm mb-4 tracking-wide">Company</h4>
         <ul class="space-y-2.5">
-          <li><a href="/Pages/About.html" class="footer-link">About Us</a></li>
+           <li><a href="/Pages/About.html" class="footer-link">About Us</a></li>
           <li><a href="/Pages/Services.html" class="footer-link">Services</a></li>
           <li><a href="/Pages/Events.html" class="footer-link">Events</a></li>
           <li><a href="/Pages/Supplier.html" class="footer-link">Suppliers</a></li>
@@ -930,7 +945,7 @@
             <span style="color:var(--mg-electric)" class="mt-0.5">📍</span>
             Riva PLaza,Nakuru, Kenya
           </li>
-          <li><a href="mailto:info@mgihub.com" class="footer-link text-sm">info@mgihub.com</a></li>
+          <li><a href="mailto:pinfo@mgihub.com" class="footer-link text-sm">pinfo@mgihub.com</a></li>
           <li><a href="tel:+254790885761" class="footer-link text-sm">+254 790 885 761</a></li>
         </ul>
         <div class="mt-5">

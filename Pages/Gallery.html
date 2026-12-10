@@ -626,45 +626,20 @@
     /* ── END RESPONSIVE ── */
 
   
-    /* ── NAV & TOGGLE VISIBILITY FIXES ─────────────────────────── */
-    /* Navbar always on top of everything */
-    #navbar { z-index: 200 !important; }
-
-    /* Mobile menu below nav, full width, above content */
-    #mobile-menu { z-index: 199 !important; width: 100%; }
-
-    /* Theme toggle and hamburger: never shrink, never clip, always tapable */
-    .theme-toggle-wrap {
-      flex-shrink: 0 !important;
-      position: relative !important;
-      z-index: 201 !important;
+    /* ── MOBILE NAV FIX: stop page from growing wider than the phone (keeps toggle + menu button on screen) ── */
+    html, body { overflow-x: hidden; max-width: 100%; }
+    @supports (overflow: clip) { html, body { overflow-x: clip; } }
+    #navbar { left: 0; right: 0; width: 100%; max-width: 100%; }
+    #navbar > div { min-width: 0; }
+    @media (max-width: 639px) {
+      /* the "Team cards" rule was out-ranking the footer rule and forcing 2 columns */
+      footer .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-4 { grid-template-columns: 1fr !important; }
+      /* let grid/flex children shrink instead of stretching the page */
+      .grid > *, footer .grid > * { min-width: 0; }
+      footer, footer * { overflow-wrap: anywhere; }
+      footer input, footer button { max-width: 100%; }
+      #navbar .nav-logo img, #navbar a img { height: 42px !important; }
     }
-    #hamburger {
-      flex-shrink: 0 !important;
-      position: relative !important;
-      z-index: 201 !important;
-    }
-
-    /* Nav right cluster (toggle + CTA + hamburger): never shrink */
-    #navbar > div > div:last-child {
-      flex-shrink: 0 !important;
-      display: flex !important;
-      align-items: center !important;
-    }
-
-    /* On very small screens: reduce gap so toggle doesn't get pushed off */
-    @media (max-width: 360px) {
-      #navbar > div { gap: 0.5rem !important; }
-      #navbar > div > div:last-child { gap: 0.4rem !important; }
-      .theme-toggle { width: 36px !important; height: 20px !important; }
-      .theme-toggle::before { width: 14px !important; height: 14px !important; }
-      html.light .theme-toggle::before { transform: translateX(16px) !important; }
-      .theme-icon { font-size: .7rem !important; }
-    }
-
-    /* Prevent any page content from covering the fixed nav */
-    body > *:not(#navbar):not(script) { position: relative; }
-
   </style>
 </head>
 <body>
@@ -675,18 +650,19 @@
 <nav id="navbar" class="py-4">
   <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
 
-    <a href="index.html" class="flex items-center gap-2">
-      <img src="/Pages/Gallery.html" alt="MG Innovation Hub" style="height:48px;width:auto;object-fit:contain;display:block;"/>
+    <a href="/index.html" class="flex items-center gap-2">
+      <img src="/SRC/mgihub.jpeg" alt="MG Innovation Hub" style="height:48px;width:auto;object-fit:contain;display:block;"/>
     </a>
 
     <div class="hidden md:flex items-center gap-8">
-      <a href="/index.html" class="nav-link">Home</a>
+        <a href="/index.html" class="nav-link">Home</a>
       <a href="/Pages/About.html" class="nav-link">About</a>
       <a href="/Pages/Services.html" class="nav-link">Services</a>
       <a href="/Pages/Supplier.html" class="nav-link">Suppliers</a>
       <a href="/Pages/Events.html" class="nav-link">Events</a>
       <a href="/Pages/Gallery.html" class="nav-link">Gallery</a>
       <a href="/Pages/Contact.html" class="nav-link">Contact</a>
+
     </div>
 
     <div class="flex items-center gap-3">
@@ -705,7 +681,7 @@
   </div>
 
   <div id="mobile-menu">
-    <a href="/" class="nav-link text-lg">Home</a>
+   <a href="/" class="nav-link text-lg">Home</a>
     <a href="/Pages/About.html" class="nav-link text-lg">About</a>
     <a href="/Pages/Services.html" class="nav-link text-lg">Services</a>
     <a href="/Pages/Supplier.html" class="nav-link text-lg">Suppliers</a>
@@ -806,8 +782,9 @@
         <p class="section-label reveal">Editor's Pick</p>
         <h2 class="section-title mt-4 reveal reveal-delay-1">Featured <span class="hl">Moments.</span></h2>
       </div>
-      <p class="text-[var(--mg-text-muted)] text-sm max-w-xs reveal reveal-delay-2">Hand-picked highlights from our most memorable sessions in Nakuru.</p>
+      <p class="text-[var(--mg-text-muted)] text-sm max-w-xs reveal reveal-delay-2">Hand picked highlights from our most memorable sessions in Nakuru.</p>
     </div>
+
 
     <div class="featured-strip reveal reveal-delay-1">
       <!-- Main large image -->
@@ -870,7 +847,7 @@
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
       <div>
         <p class="section-label reveal">Photo Gallery</p>
-        <h2 class="section-title mt-4 reveal reveal-delay-1">Every Shot, a <span class="hl">Story.</span></h2>
+        <h2 class="section-title mt-4 reveal reveal-delay-1">Every Shot is a <span class="hl">Story.</span></h2>
       </div>
       <!-- Search -->
       <div class="reveal reveal-delay-2">
@@ -887,6 +864,7 @@
       <button class="filter-btn" data-cat="workshop">Workshop</button>
       <button class="filter-btn" data-cat="community">Community</button>
       <button class="filter-btn" data-cat="baada">Baada Ya Kazi</button>
+
     </div>
 
     <!-- Masonry grid — items injected by JS -->
@@ -916,7 +894,7 @@
       <p class="section-label justify-center reveal">In Motion</p>
       <h2 class="section-title mt-4 reveal reveal-delay-1">Watch the <span class="hl-neon">Hub</span> in Action.</h2>
       <p class="mt-4 text-[var(--mg-text-muted)] max-w-xl mx-auto reveal reveal-delay-2">
-        Recaps, founder stories, event highlights, and behind-the-scenes footage from Nakuru and beyond.
+        Recaps, founder stories, event highlights and behind the scenes footage from Nakuru and beyond.
       </p>
     </div>
 
@@ -933,9 +911,9 @@
           <div style="position:absolute;top:.6rem;right:.6rem;background:rgba(0,0,0,.6);color:#fff;font-size:.6rem;font-family:'Syne',sans-serif;padding:.15rem .45rem;border-radius:2px">8:42</div>
         </div>
         <div class="p-4">
-          <div style="color:var(--mg-orange)" class="syne font-bold text-xs mb-1">Fireside · 2025</div>
-          <h3 class="syne font-bold text-sm">FireSide Chat 2026 — Full Recap</h3>
-          <p class="text-[var(--mg-text-muted)] text-xs mt-1 leading-relaxed"> 2 speakers. Two days of pure energy and a conversation in Nakuru's heart.</p>
+          <div style="color:var(--mg-orange)" class="syne font-bold text-xs mb-1">FireSide Chat · 2026</div>
+          <h3 class="syne font-bold text-sm">FireSide Chat 2026 - Full Recap</h3>
+          <p class="text-[var(--mg-text-muted)] text-xs mt-1 leading-relaxed">2 speakers. One days of pure energy and a conversation in Nakuru's heart.</p>
         </div>
       </div>
 
@@ -957,7 +935,7 @@
       Your Next Chapter<br>Starts in <span style="color:var(--mg-electric)">Nakuru.</span>
     </h2>
     <p class="mt-5 reveal reveal-delay-2" style="color:rgba(255,255,255,.55);font-size:1.05rem;max-width:36rem;margin-left:auto;margin-right:auto">
-      Join our growing community of founders, engineers, and innovators. Show up, build something and let us capture your story.
+      Join our growing community of founders, engineers and innovators. Show up, build something and let us capture your story.
     </p>
     <div class="mt-10 flex gap-4 justify-center flex-wrap reveal reveal-delay-3">
       <a href="/Pages/Contact.html" class="btn-primary text-base px-8 py-3">Join the Hub</a>
@@ -977,9 +955,9 @@
         <a href="index.html" class="flex items-center gap-2 mb-4">
           <img src="/SRC/mgihub.jpeg" alt="MG Innovation Hub" style="height:48px;width:auto;object-fit:contain;display:block;"/>
         </a>
-        <p class="text-white/40 text-sm leading-relaxed">Africa's premier innovation ecosystem, proudly rooted in Nakuru, Kenya.</p>
+        <p class="text-white/40 text-sm leading-relaxed">Africa's premier innovation ecosystem proudly rooted in Nakuru, Kenya.</p>
         <div class="flex gap-2 mt-5">
-          <a href="https://x.com/MgIhub" class="social-btn" aria-label="Twitter">𝕏</a>
+         <a href="https://x.com/MgIhub" class="social-btn" aria-label="Twitter">𝕏</a>
           <a href="https://www.linkedin.com/company/mg-innovation-hub-kenya/" class="social-btn" aria-label="LinkedIn">in</a>
           <a href="https://www.instagram.com/mgihub?igsh=MWdsMDQ4ejFxYno3YQ==" class="social-btn" aria-label="Instagram">◎</a>
           <a href="https://www.facebook.com/share/1DZTvBLJVX/" class="social-btn" aria-label="Facebook">F</a>
@@ -991,8 +969,7 @@
       <div>
         <h4 class="syne font-bold text-sm mb-4 tracking-wide">Company</h4>
         <ul class="space-y-2.5">
-          <ul class="space-y-2.5">
-          <li><a href="/Pages/About.html" class="footer-link">About Us</a></li>
+        <li><a href="/Pages/About.html" class="footer-link">About Us</a></li>
           <li><a href="/Pages/Services.html" class="footer-link">Services</a></li>
           <li><a href="/Pages/Events.html" class="footer-link">Events</a></li>
           <li><a href="/Pages/Supplier.html" class="footer-link">Suppliers</a></li>
@@ -1003,7 +980,7 @@
       <div>
         <h4 class="syne font-bold text-sm mb-4 tracking-wide">Quick Links</h4>
         <ul class="space-y-2.5">
-          <li><a href="#services" class="footer-link">Entrepreneurship</a></li>
+            <li><a href="#services" class="footer-link">Entrepreneurship</a></li>
           <li><a href="#services" class="footer-link">Innovation labs</a></li>
           <li><a href="#services" class="footer-link">Digital Skills Training</a></li>
           <li><a href="#services" class="footer-link">Community & Events</a></li>
@@ -1017,7 +994,7 @@
         <ul class="space-y-3">
           <li class="text-white/40 text-sm flex gap-2 items-start">
             <span style="color:var(--mg-electric)" class="mt-0.5">📍</span>
-            Riva Plaza, Nakuru, Kenya
+            Riva Plaza,Nakuru, Kenya
           </li>
           <li><a href="mailto:info@mgihub.com" class="footer-link text-sm">info@mgihub.com</a></li>
           <li><a href="tel:+254790885761"               class="footer-link text-sm">+254 790 885 761</a></li>
@@ -1154,7 +1131,6 @@ var allPhotos=[
   {src:'/SRC/Community/creators2.jpg',thumb:'/SRC/Community/creators2.jpg',title:'Creators MasterClass 2026 ',desc:'The ribbon-cutting moment that kicked off our biggest summit to date.',cat:'community',aspect:'portrait',accent:'#FF6B2B'},
   {src:'/SRC/Community/kio2.jpg',thumb:'/SRC/Community/kio2.jpg',title:'Innovation Bootcamp 2026',desc:'The headline event at Nakuru. 1,200 founders, investors and operators under one roof.',cat:'community',aspect:'wide',accent:'#FF6B2B'},
 
-
   {src:'/SRC/Summit/Idea3.jpg',thumb:'/SRC/Summit/Idea3.jpg',title:'Idea To Impact Summit , 2025',desc:'The headline event at Nakuru. 1,200 founders, investors and operators under one roof.',cat:'summit',aspect:'wide',accent:'#FF6B2B'},
   {src:'/SRC/Summit/baada3.jpg',thumb:'/SRC/Summit/baada3.jpg',title:'After Work MeetUp',desc:'Standing-room attendance during the keynote by MG co-founder Michael Gitau.',cat:'baada',aspect:'square',accent:'#FF6B2B'},
   {src:'/SRC/Team/MgTeam3.jpg',thumb:'/SRC/Team/MgTeam3.jpg',title:'MG Team Photo',desc:'The official after-party on the Innovation Tower rooftop, Nakuru skyline as backdrop.',cat:'team',aspect:'portrait',accent:'#FF6B2B'},
@@ -1179,7 +1155,6 @@ var allPhotos=[
   {src:'/SRC/Community/creators4.jpg',thumb:'/SRC/Community/creators4.jpg',title:'Creators MasterClass 2026 ',desc:'The ribbon-cutting moment that kicked off our biggest summit to date.',cat:'community',aspect:'portrait',accent:'#FF6B2B'},
   {src:'/SRC/Community/kio4.jpg',thumb:'/SRC/Community/kio4.jpg',title:'Innovation Bootcamp 2026',desc:'The headline event at Nakuru. 1,200 founders, investors and operators under one roof.',cat:'community',aspect:'wide',accent:'#FF6B2B'},
 
-
   {src:'/SRC/Summit/Idea10.jpg',thumb:'/SRC/Summit/Idea10.jpg',title:'Idea To Impact Summit , 2025',desc:'The headline event at Nakuru. 1,200 founders, investors and operators under one roof.',cat:'summit',aspect:'wide',accent:'#FF6B2B'},
   {src:'/SRC/Summit/baada5.jpg',thumb:'/SRC/Summit/baada5.jpg',title:'After Work MeetUp',desc:'Standing-room attendance during the keynote by MG co-founder Michael Gitau.',cat:'baada',aspect:'square',accent:'#FF6B2B'},
   {src:'/SRC/Team/MgTeam7.jpg',thumb:'/SRC/Team/MgTeam7.jpg',title:'MG Team Photo',desc:'The official after-party on the Innovation Tower rooftop, Nakuru skyline as backdrop.',cat:'team',aspect:'portrait',accent:'#FF6B2B'},
@@ -1192,7 +1167,6 @@ var allPhotos=[
   {src:'/SRC/Community/creators5.jpg',thumb:'/SRC/Community/creators5.jpg',title:'Creators MasterClass 2026 ',desc:'The ribbon-cutting moment that kicked off our biggest summit to date.',cat:'community',aspect:'portrait',accent:'#FF6B2B'},
   {src:'/SRC/Community/kio5.jpg',thumb:'/SRC/Community/kio5.jpg',title:'Innovation Bootcamp 2026',desc:'The headline event at Nakuru. 1,200 founders, investors and operators under one roof.',cat:'community',aspect:'wide',accent:'#FF6B2B'},
 
-
   {src:'/SRC/Summit/Idea6.jpg',thumb:'/SRC/Summit/Idea6.jpg',title:'Idea To Impact Summit , 2025',desc:'The headline event at Nakuru. 1,200 founders, investors and operators under one roof.',cat:'summit',aspect:'wide',accent:'#FF6B2B'},
   {src:'/SRC/Summit/baada6.jpg',thumb:'/SRC/Summit/baada6.jpg',title:'After Work MeetUp',desc:'Standing-room attendance during the keynote by MG co-founder Michael Gitau.',cat:'baada',aspect:'square',accent:'#FF6B2B'},
   {src:'/SRC/Summit/Idea7.jpg',thumb:'/SRC/Summit/Idea7.jpg',title:'Idea To Impact Summit 2025',desc:'The official after-party on the Innovation Tower rooftop, Nakuru skyline as backdrop.',cat:'summit',aspect:'portrait',accent:'#FF6B2B'},
@@ -1204,7 +1178,6 @@ var allPhotos=[
   {src:'/SRC/Community/creators6.jpg',thumb:'/SRC/Community/creators6.jpg',title:'Creators MasterClass 2026 ',desc:'Five industry leaders debate the future of African deep tech on stage in Nakuru.',cat:'community',aspect:'wide',accent:'#FF6B2B'},
   {src:'/SRC/Community/creators7.jpg',thumb:'/SRC/Community/creators7.jpg',title:'Creators MasterClass 2026 ',desc:'The ribbon-cutting moment that kicked off our biggest summit to date.',cat:'community',aspect:'portrait',accent:'#FF6B2B'},
   {src:'/SRC/Community/kio10.jpg',thumb:'/SRC/Community/kio10.jpg',title:'Innovation Bootcamp 2026',desc:'The headline event at Nakuru. 1,200 founders, investors and operators under one roof.',cat:'community',aspect:'wide',accent:'#FF6B2B'},
-
 ];
 
 var featuredPhotos=[
